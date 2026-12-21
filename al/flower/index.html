@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../media_host.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMON · Real-world agentic learning (AL) · insert flower into vase</title>
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("simon-embedded");</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../embed.css">
+<link rel="stylesheet" href="../live_analytics.css">
+<link rel="stylesheet" href="../viewer_theme.css">
+<link rel="stylesheet" href="../mobile_wrap.css">
+</head>
+<body>
+<nav class="nav">
+  <b>SIMON</b>
+  <a href="#film">Film</a>
+  <a href="#programs">Motion programs</a>
+  <a href="#results">Results</a>
+  <a href="#method">How it was measured</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Real robot · Claude Fable 5.2 (High) · grasp flower lying on table &amp; insert stem-first into narrow vase without knocking it over</div>
+  <h1>Precision stem insertion, learned on the robot.</h1>
+  <p class="lede">One continuous session up to its ninth complete full-task trial: starting from coarse grasp-and-place priors, SIMON discovers a center-of-mass tweezer pinch and finger wrap, invents a three-step pause-holding routine to fit the held stem’s 3D axis and vase rim from live head RGB-D frames, solves 7-knot axial IK insertion, and generalizes to a mirrored left-hand layout by compensating cross-body reach lag.</p>
+  <div class="hero-stats" id="topStats"></div>
+  <p class="session-footnote" id="heroFootnote">* 9 complete full-task trials were filmed before robot battery depletion (4/9 solved, 4/5 = 80% in the last 5); 1 additional resumed trial after battery replacement also succeeded (5/10 total, video not recorded).</p>
+</header>
+
+<section id="film">
+  <div class="wide">
+    <div class="wrap" style="padding:0 6px">
+      <h2>One session, every step.</h2>
+      <p class="sub">The film skips nothing: for this 129-minute session, reasoning defaults to <b>50×</b>, quiet stretches to <b>100×</b>, the operator resetting the scene to <b>10×</b> and the robot to <b>4×</b> (each adjustable below).
+        When a new lesson or skill is written, it pauses for <b>3.5 s</b> per item. The clock is the session clock, run at the rate of the LED stopwatch in the shot (which runs slightly fast). The stopwatch was reset at 100 minutes and restarted about 2 s late, so for the last 29 minutes the two differ by up to about 2 s.</p>
+      <div class="switch" id="switch"></div>
+    </div>
+    <div class="shot">
+      <div class="player">
+        <aside class="side prog" aria-label="Motion program">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>Motion program<span class="rt" id="progRt"></span></div>
+            <div class="body" id="prog"></div>
+          </div>
+        </aside>
+        <div class="stagecol">
+          <div class="stagebox" id="stagebox">
+            <div class="stage" id="stage">
+              <video class="bg" id="vMain" playsinline muted preload="auto"></video>
+              <div class="veil" id="veil"></div>
+              <div class="glass g-top"><span class="brand">SIMON</span><span class="task" id="gTask"></span><span class="chip" id="gLabel"></span></div>
+              <div class="glass g-clock"><span class="lbl">Clock</span><b id="gClock">00:00</b><span class="chip" id="gSpeed">50×</span></div>
+              <div class="glass g-status pulse" id="gStatus"><span class="dot"></span><span id="gStatusT">Reasoning</span><span class="x" id="gStatusX"></span></div>
+              <div class="glass g-head"><div class="labs"><span>Head RGB</span><span>Head depth · near is bright</span></div><video id="vHead" playsinline muted preload="auto"></video></div>
+              <div class="glass g-toast off" id="gToast"></div>
+              <div class="glass g-result off" id="gResult"></div>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="trow">
+              <button class="play" id="btnPlay" aria-label="Play">▶</button>
+              <div class="ttime" id="tTime">00:00 / 00:00</div>
+              <div class="timeline" id="timeline" role="slider" aria-label="Session time" tabindex="0"></div>
+            </div>
+            <div class="speeds" id="speeds"></div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+        </div>
+        <aside class="side stream" aria-label="Agent reasoning and code">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>SIMON · reasoning and code<span class="rt" id="streamRt"></span></div>
+            <div class="body" id="stream"></div>
+            <button class="follow" id="btnFollow">↓ Follow</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <h2>Every motion program it ran.</h2>
+    <p class="sub" id="progSub"></p>
+    <div class="switch ptabs" id="pswitch"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>From blind stem tilt to live 3D axial insertion.</h2>
+    <p class="sub">Across 7 grasp/hold calibration runs (G1–G7) and 9 complete full-task trials (Trials 1–9), SIMON locks in a 100% reliable stem pinch from G3 onward (14/14 consecutive grasps) and reaches 80% full-task insertion over the last 5 full trials—including a mirrored left-hand layout on Trial 9.</p>
+    <div class="kgrid" id="kgrid"></div>
+    <div class="charts two">
+      <div class="chart" id="cStages"></div>
+      <div class="chart" id="cLast5"></div>
+      <div class="chart span" id="cMinutes"></div>
+      <div class="chart span" id="cTokens"></div>
+    </div>
+    <details class="tv" open><summary>Every trial, as a table</summary><div id="tables"></div></details>
+    <p class="session-footnote">* Only the 9 complete full-task trials filmed before robot battery depletion are plotted above (trailing partial grab-and-set-down attempts at low battery are excluded). One additional resumed full-task trial after battery replacement also succeeded (5/10 total, unfilmed).</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>How it was measured.</h2>
+    <div class="method" id="methodText"></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="tipbox" id="tip"></div>
+
+<script src="data/flower.js"></script>
+<script src="../embed.js"></script>
+<script src="../load_note.js"></script>
+<script src="../play_overlay.js"></script>
+<script src="../live_analytics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

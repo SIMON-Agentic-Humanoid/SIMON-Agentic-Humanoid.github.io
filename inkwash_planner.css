@@ -1,0 +1,96 @@
+.ink .pv2a-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin: 22px auto 2px;
+  padding: 0 12px;
+  max-width: 100%;
+}
+.ink .pv2a-task {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 15px 6px 12px;
+  border-radius: var(--r-chip, 9px);
+  font: 500 13.5px/1.2 var(--font, "Outfit", system-ui, sans-serif);
+  letter-spacing: 0.01em;
+  color: #3f3a33;
+  background-color: rgba(247, 242, 231, 0.82);
+  border: 1px solid rgba(29, 27, 23, 0.22);
+  box-shadow: 0 1px 0 rgba(29, 27, 23, 0.04);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.ink .pv2a-task i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: rgba(29, 27, 23, 0.26);
+  transition: background-color 0.18s ease;
+}
+.ink .pv2a-task:hover {
+  color: #1d1b17;
+  border-color: rgba(29, 27, 23, 0.46);
+  background-color: #f7f2e7;
+}
+.ink .pv2a-task[aria-selected=true] {
+  color: #1d1b17;
+  background-color: #f7f2e7;
+  border-color: rgba(29, 27, 23, 0.78);
+  box-shadow: 0 6px 14px -10px rgba(29, 27, 23, 0.45), inset 0 0 0 0.5px rgba(29, 27, 23, 0.5);
+}
+.ink .pv2a-task[aria-selected=true] i {
+  background: var(--pg-mal, #23917a);
+}
+.ink .pv2a-task:focus-visible {
+  outline: 2px solid var(--pg-azu, #2f6fba);
+  outline-offset: 2px;
+}
+.ink .pv2a:not(.is-synced) .pv2a-ref .pv2a-cv {
+  display: none;
+}
+.ink .pv2a:not(.is-synced) .pv2a-pic .pv2a-cv {
+  visibility: hidden;
+}
+.ink .pv2a-film video.pv2a-next {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+.ink .pv2a-film video.pv2a-next.is-in {
+  opacity: 1;
+}
+.ink .pv2a-readout[hidden] {
+  display: none !important;
+}
+.ink .pv2a-readout {
+  margin: 4px 0 0;
+  font: 500 12px/1.35 var(--font, "Outfit", sans-serif);
+  color: #3f3a33;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .ink .pv2a-tasks {
+    gap: 6px;
+  }
+  .ink .pv2a-task {
+    font-size: 12.5px;
+    padding: 5px 12px 5px 10px;
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink .pv2a-task,
+  .ink .pv2a-task i {
+    transition: none;
+  }
+}

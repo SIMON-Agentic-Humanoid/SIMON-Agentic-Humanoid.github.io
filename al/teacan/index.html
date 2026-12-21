@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../media_host.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMON · Real-world agentic learning (AL) · red tea can to tray</title>
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("simon-embedded");</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../embed.css">
+<link rel="stylesheet" href="../live_analytics.css">
+<link rel="stylesheet" href="../viewer_theme.css">
+<link rel="stylesheet" href="../mobile_wrap.css">
+</head>
+<body>
+<nav class="nav">
+  <b>SIMON</b>
+  <a href="#film">Film</a>
+  <a href="#programs">Motion programs</a>
+  <a href="#results">Results</a>
+  <a href="#method">How it was measured</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Real robot · Claude Opus 5.5 (Low) · grasp the red tea can and put it into the orange tray</div>
+  <h1>See the robot learn.</h1>
+  <p class="lede">Two real sessions of the same task, ten layouts each. In one, SIMON starts from the knowledge it built in simulation. In the other, it starts with nothing.
+    One clock runs the third-person film, the head camera, the motion program the robot runs and the agent's own reasoning.</p>
+  <div class="hero-stats" id="topStats"></div>
+</header>
+
+<section id="film">
+  <div class="wide">
+    <div class="wrap" style="padding:0 6px">
+      <h2>One session, every step.</h2>
+      <p class="sub">The film skips nothing: reasoning plays at <b>10×</b>, quiet stretches at <b>50×</b>, the operator placing a layout at <b>5×</b> and the robot at <b>2×</b>.
+        When a new lesson or skill is written, it pauses for <b>3.5 s</b> per item. The frames are the iPhone's own 4K frames, never scaled. Pick a session:</p>
+      <div class="switch" id="switch"></div>
+    </div>
+    <div class="shot">
+      <div class="player">
+        <aside class="side prog" aria-label="Motion program">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>Motion program<span class="rt" id="progRt"></span></div>
+            <div class="body" id="prog"></div>
+          </div>
+        </aside>
+        <div class="stagecol">
+          <div class="stagebox" id="stagebox">
+            <div class="stage" id="stage">
+              <video class="bg" id="vMain" playsinline muted preload="auto"></video>
+              <div class="veil" id="veil"></div>
+              <div class="glass g-top"><span class="brand">SIMON</span><span class="task" id="gTask"></span><span class="chip" id="gLabel"></span></div>
+              <div class="glass g-clock"><span class="lbl">Session</span><b id="gClock">00:00</b><span class="chip" id="gSpeed">10×</span></div>
+              <div class="glass g-status pulse" id="gStatus"><span class="dot"></span><span id="gStatusT">Reasoning</span><span class="x" id="gStatusX"></span></div>
+              <div class="glass g-head"><div class="labs"><span>Head RGB</span><span>Head depth · near is bright</span></div><video id="vHead" playsinline muted preload="auto"></video></div>
+              <div class="glass g-toast off" id="gToast"></div>
+              <div class="glass g-result off" id="gResult"></div>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="trow">
+              <button class="play" id="btnPlay" aria-label="Play">▶</button>
+              <div class="ttime" id="tTime">00:00 / 00:00</div>
+              <div class="timeline" id="timeline" role="slider" aria-label="Session time" tabindex="0"></div>
+            </div>
+            <div class="speeds" id="speeds"></div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+        </div>
+        <aside class="side stream" aria-label="Agent reasoning and code">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>SIMON · reasoning and code<span class="rt" id="streamRt"></span></div>
+            <div class="body" id="stream"></div>
+            <button class="follow" id="btnFollow">↓ Follow</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <h2>Every motion program it ran.</h2>
+    <p class="sub" id="progSub"></p>
+    <div class="switch ptabs" id="pswitch"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>Same task. Different start.</h2>
+    <p class="sub">Ten layouts per session, placed by the operator. A trial counts as a success when the can ends upright in the tray: the agent judges the after-picture,
+      the automatic check from the head camera stands beside its verdict, and the operator corrects a wrong verdict. Times run from the layout picture to the verdict.</p>
+    <div class="kgrid" id="kgrid"></div>
+    <div class="charts two">
+      <div class="chart" id="cSuccess"></div>
+      <div class="chart" id="cLast5"></div>
+      <div class="chart" id="cTime"></div>
+      <div class="chart" id="cTokens"></div>
+    </div>
+    <details class="tv" open><summary>Every trial, as a table</summary><div id="tables"></div></details>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>How it was measured.</h2>
+    <div class="method" id="methodText"></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="tipbox" id="tip"></div>
+
+<script src="data/with_prior.js"></script>
+<script src="data/without_prior.js"></script>
+<script src="../embed.js"></script>
+<script src="../load_note.js"></script>
+<script src="../play_overlay.js"></script>
+<script src="../live_analytics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

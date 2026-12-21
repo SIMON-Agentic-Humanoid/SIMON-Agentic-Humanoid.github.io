@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="c" x1="0.08" y1="0.04" x2="0.92" y2="0.96">
+      <stop offset="0%" stop-color="#c64532"/>
+      <stop offset="52%" stop-color="#b23828"/>
+      <stop offset="100%" stop-color="#92291b"/>
+    </linearGradient>
+    <filter id="s" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.25" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="9.5" fill="url(#c)" filter="url(#s)"/>
+  <g filter="url(#s)" stroke="#f7f2e7" stroke-opacity="0.6" stroke-width="1.75" stroke-linecap="round" fill="none">
+    <path d="M8 24.5V10.5Q8 8 10.5 8H45"/>
+    <path d="M51 8H53.5Q56 8 56 10.5V37.5"/>
+    <path d="M56 44V53.5Q56 56 53.5 56H19"/>
+    <path d="M13 56H10.5Q8 56 8 53.5V33"/>
+  </g>
+  <g filter="url(#s)" fill="#f7f2e7">
+    <path d="M32.53 16.08Q33.24 16.08 34.04 16.17Q34.85 16.25 35.61 16.40Q36.38 16.56 37.02 16.71Q37.65 16.86 38.00 17.04V21.90H37.61Q37.61 19.80 36.16 18.59Q34.72 17.39 32.67 17.39Q30.26 17.39 28.77 18.90Q27.28 20.41 27.28 22.42Q27.28 23.25 27.65 24.37Q28.03 25.48 29.03 26.44L37.65 34.41Q38.96 35.62 39.40 37.03Q39.84 38.43 39.84 39.74Q39.84 43.37 37.63 45.64Q35.42 47.92 31.66 47.92Q30.61 47.92 29.19 47.70Q27.76 47.48 26.43 46.93Q25.10 46.39 24.22 45.51Q24.09 44.81 24.09 43.76Q24.09 42.71 24.26 41.55Q24.44 40.39 24.75 39.43H25.14Q24.92 41.66 25.71 43.33Q26.50 44.99 28.01 45.84Q29.51 46.70 31.44 46.60Q33.84 46.47 35.57 44.92Q37.30 43.37 37.30 40.74Q37.30 39.48 36.86 38.45Q36.43 37.42 35.59 36.68L27.19 28.89Q25.88 27.67 25.36 26.20Q24.83 24.73 24.83 23.47Q24.83 21.63 25.71 19.92Q26.58 18.22 28.31 17.15Q30.04 16.08 32.53 16.08Z" stroke="#f7f2e7" stroke-width="0.95" stroke-linejoin="round"/>
+    <rect x="13" y="13" width="3.3" height="3.3" rx="0.8" fill-opacity="0.68"/>
+    <circle cx="49.2" cy="49.2" r="1.65" fill-opacity="0.68"/>
+  </g>
+</svg>

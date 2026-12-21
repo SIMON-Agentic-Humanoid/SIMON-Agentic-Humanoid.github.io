@@ -1,0 +1,366 @@
+:root,
+html.code-a {
+  --vt-ground: #0b0d12;
+  --vt-text: #cdd2d8;
+  --vt-name: #eceef0;
+  --vt-call: #a9dce1;
+  --vt-kw: #74cfd9;
+  --vt-str: #cdb79a;
+  --vt-num: #e0b77a;
+  --vt-punct: #8b939d;
+  --vt-com: #7b838d;
+  --vt-com-style: italic;
+  --vt-lnum: #59606a;
+  --vt-chg-wash: rgba(134, 223, 233, 0.07);
+  --vt-chg-rule: #86dfe9;
+  --vt-chg-lnum: #5fa9b1;
+  --vt-sel: rgba(134, 223, 233, 0.26);
+}
+html.code-b {
+  --vt-ground: #0b0d12;
+  --vt-text: #dbd7caee;
+  --vt-name: #bd976a;
+  --vt-call: #80a665;
+  --vt-kw: #4d9375;
+  --vt-str: #c98a7d;
+  --vt-num: #4c9a91;
+  --vt-punct: #858585;
+  --vt-com: #758575dd;
+  --vt-com-style: italic;
+  --vt-lnum: #dedcd550;
+  --vt-chg-wash: rgba(134, 223, 233, 0.07);
+  --vt-chg-rule: #86dfe9;
+  --vt-chg-lnum: #5fa9b1;
+  --vt-sel: rgba(134, 223, 233, 0.26);
+}
+html.code-c {
+  --vt-ground: #0b0d12;
+  --vt-text: #c3c8ce;
+  --vt-name: #eceef1;
+  --vt-call: #eceef1;
+  --vt-kw: #74cfd9;
+  --vt-str: #a7afb8;
+  --vt-num: #d5d9de;
+  --vt-punct: #858d97;
+  --vt-com: #727a84;
+  --vt-com-style: italic;
+  --vt-lnum: #59606a;
+  --vt-chg-wash: rgba(134, 223, 233, 0.07);
+  --vt-chg-rule: #86dfe9;
+  --vt-chg-lnum: #5fa9b1;
+  --vt-sel: rgba(134, 223, 233, 0.26);
+}
+.code {
+  background: var(--vt-ground);
+}
+.code .ln {
+  color: var(--vt-text);
+}
+.code .ln::before {
+  color: var(--vt-lnum);
+}
+.code .k {
+  color: var(--vt-name);
+}
+.code .f {
+  color: var(--vt-call);
+}
+.code .b {
+  color: var(--vt-kw);
+}
+.code .s {
+  color: var(--vt-str);
+}
+.code .n {
+  color: var(--vt-num);
+}
+.code .p {
+  color: var(--vt-punct);
+}
+.code .c {
+  color: var(--vt-com);
+  font-style: var(--vt-com-style);
+}
+.code ::selection {
+  background: var(--vt-sel);
+}
+.code .ln.chg {
+  background: var(--vt-chg-wash);
+}
+.code .ln.chg::after {
+  left: 32px;
+  width: 2px;
+  background: var(--vt-chg-rule);
+}
+.code .ln.chg::before {
+  color: var(--vt-chg-lnum);
+}
+.prog .diffl b {
+  color: #8fd6de;
+}
+:root {
+  --vt-teal: #86dfe9;
+  --vt-quiet: #858c95;
+  --vt-last5: var(--vt-teal);
+  --vt-overall: var(--vt-quiet);
+  --vt-last5-w: 2.2px;
+  --vt-overall-w: 1.6px;
+  --vt-area: 0;
+  --vt-last5-area: 0.18;
+  --vt-ok: #6aba87;
+  --vt-bad: #cc7977;
+  --vt-grid: rgba(255, 255, 255, 0.06);
+  --vt-axis: rgba(255, 255, 255, 0.16);
+  --vt-tick: rgba(226, 232, 242, 0.56);
+  --vt-ink: #f5f5f3;
+  --vt-ink-2: rgba(238, 241, 246, 0.70);
+  --vt-ink-3: rgba(226, 232, 242, 0.56);
+}
+.lr-svg path[stroke="#64d2ff"] {
+  stroke: var(--vt-overall);
+}
+.lr-svg path[stroke="#64d2ff"][stroke-width="2.2"] {
+  stroke-width: var(--vt-overall-w);
+}
+.lr-svg path[stroke="#30d158"] {
+  stroke: var(--vt-last5);
+}
+.lr-svg path[stroke="#30d158"][stroke-width="2.3"] {
+  stroke-width: var(--vt-last5-w);
+}
+.lr-svg circle[fill="#64d2ff"] {
+  fill: var(--vt-overall);
+}
+.lr-svg circle[fill="#30d158"] {
+  fill: var(--vt-ok);
+}
+.lr-svg circle[fill="#ff6961"] {
+  fill: var(--vt-bad);
+}
+.lr-svg circle.lr-pulse {
+  stroke: var(--vt-last5);
+}
+.lr-svg #lrAllGrad stop {
+  stop-color: var(--vt-overall);
+}
+.lr-svg #lrAllGrad stop[offset="0%"] {
+  stop-opacity: var(--vt-area);
+}
+.lr-svg .grid {
+  stroke: var(--vt-grid);
+}
+.lr-svg .grid-zero {
+  stroke: var(--vt-axis);
+}
+.lr-svg .ax-txt {
+  fill: var(--vt-tick);
+}
+.lr-title {
+  color: var(--vt-ink);
+}
+.lr-badge {
+  color: var(--vt-ink-2);
+}
+.lr-badge b {
+  color: var(--vt-ink);
+}
+.lr-badge small {
+  color: var(--vt-ink-3);
+}
+.lr-badges .lr-badge:nth-child(1) > i {
+  background: var(--vt-overall) !important;
+}
+.lr-badges .lr-badge:nth-child(2) > i {
+  background: var(--vt-last5) !important;
+}
+.tipbox i[style*="100, 210, 255"] {
+  background: var(--vt-overall) !important;
+}
+.tipbox i[style*="48, 209, 88"] {
+  background: var(--vt-last5) !important;
+}
+.lr-svg #lrL5Grad stop {
+  stop-color: var(--vt-last5);
+}
+.lr-svg #lrL5Grad stop[offset="0%"] {
+  stop-opacity: var(--vt-last5-area);
+}
+.lr-svg #lrL5Grad stop[offset="100%"] {
+  stop-opacity: 0;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-400-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-400-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA,
+    U+02BD-02C5,
+    U+02C7-02CC,
+    U+02CE-02D7,
+    U+02DD-02FF,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+1D00-1DBF,
+    U+1E00-1E9F,
+    U+1EF2-1EFF,
+    U+2020,
+    U+20A0-20AB,
+    U+20AD-20C0,
+    U+2113,
+    U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-700-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-700-latin-ext.woff2) format("woff2");
+  unicode-range:
+    U+0100-02BA,
+    U+02BD-02C5,
+    U+02C7-02CC,
+    U+02CE-02D7,
+    U+02DD-02FF,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+1D00-1DBF,
+    U+1E00-1E9F,
+    U+1EF2-1EFF,
+    U+2020,
+    U+20A0-20AB,
+    U+20AD-20C0,
+    U+2113,
+    U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-400i-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+@font-face {
+  font-family: "Ubuntu Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 112%;
+  src: url(../fonts/ubuntu-mono-700i-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+.code,
+.code *,
+.prog .file,
+.prog .cand {
+  font-family:
+    "Ubuntu Mono",
+    ui-monospace,
+    "SF Mono",
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}

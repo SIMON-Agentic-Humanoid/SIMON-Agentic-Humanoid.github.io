@@ -1,0 +1,13 @@
+@media (max-width: 760px) {
+  #tables {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  #tables table.t {
+    overflow: visible;
+  }
+  #tables table.t th {
+    white-space: nowrap;
+  }
+}

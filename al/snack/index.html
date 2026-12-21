@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="../../media_host.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMON · Real-world agentic learning (AL) · floor-to-shelf semantic snack restocking</title>
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("simon-embedded");</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../embed.css">
+<link rel="stylesheet" href="../live_analytics.css">
+<link rel="stylesheet" href="../viewer_theme.css">
+<link rel="stylesheet" href="../mobile_wrap.css">
+</head>
+<body>
+<nav class="nav">
+  <b>SIMON</b>
+  <a href="#film">Film</a>
+  <a href="#programs">Motion programs</a>
+  <a href="#results">Results</a>
+  <a href="#method">How it was measured</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Real robot · Claude Fable 5.2 (High) · pick up snack bag from floor &amp; place into matching product group on top wire shelf</div>
+  <h1>Whole-body floor-to-shelf semantic restocking, learned on the robot.</h1>
+  <p class="lede">One continuous 118-minute session: because the 0.80 m top shelf starts outside the head camera’s downward field of view, SIMON invents a 3-step active perception protocol (<code>trial.py</code>), triangulates caster landmarks (<code>locate.py</code>) to cancel 7 cm walk odometry drift, executes a 0.42 m planted-foot squat pinch with an outboard wrist knee-clearance guard, and restocks 5 distinct snack kinds into their matching shelf groups at <b>90% full-task success (9/10)</b>.</p>
+  <div class="hero-stats" id="topStats"></div>
+</header>
+
+<section id="film">
+  <div class="wide">
+    <div class="wrap" style="padding:0 6px">
+      <h2>One session, every step.</h2>
+      <p class="sub">The film skips nothing: for this 118-minute session, reasoning defaults to <b>50×</b>, quiet stretches to <b>100×</b>, the operator resetting the scene to <b>10×</b> and the robot to <b>4×</b> (each adjustable below).
+        When a new lesson or skill is written, it pauses for <b>3.5 s</b> per item. The clock is the session clock. The LED stopwatch in the shot is a separate hand-started clock: it runs about 0.35 % fast and was reset at 100 minutes, so it differs from the clock by up to about 25 s.</p>
+      <div class="switch" id="switch"></div>
+    </div>
+    <div class="shot">
+      <div class="player">
+        <aside class="side prog" aria-label="Motion program">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>Motion program<span class="rt" id="progRt"></span></div>
+            <div class="body" id="prog"></div>
+          </div>
+        </aside>
+        <div class="stagecol">
+          <div class="stagebox" id="stagebox">
+            <div class="stage" id="stage">
+              <video class="bg" id="vMain" playsinline muted preload="auto"></video>
+              <div class="veil" id="veil"></div>
+              <div class="glass g-top"><span class="brand">SIMON</span><span class="task" id="gTask"></span><span class="chip" id="gLabel"></span></div>
+              <div class="glass g-clock"><span class="lbl">Clock</span><b id="gClock">00:00</b><span class="chip" id="gSpeed">50×</span></div>
+              <div class="glass g-status pulse" id="gStatus"><span class="dot"></span><span id="gStatusT">Reasoning</span><span class="x" id="gStatusX"></span></div>
+              <div class="glass g-head"><div class="labs"><span>Head RGB</span><span>Head depth · near is bright</span></div><video id="vHead" playsinline muted preload="auto"></video></div>
+              <div class="glass g-toast off" id="gToast"></div>
+              <div class="glass g-result off" id="gResult"></div>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="trow">
+              <button class="play" id="btnPlay" aria-label="Play">▶</button>
+              <div class="ttime" id="tTime">00:00 / 00:00</div>
+              <div class="timeline" id="timeline" role="slider" aria-label="Session time" tabindex="0"></div>
+            </div>
+            <div class="speeds" id="speeds"></div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+        </div>
+        <aside class="side stream" aria-label="Agent reasoning and code">
+          <div class="inner">
+            <div class="hdr"><span class="dots"><i></i><i></i><i></i></span>SIMON · reasoning and code<span class="rt" id="streamRt"></span></div>
+            <div class="body" id="stream"></div>
+            <button class="follow" id="btnFollow">↓ Follow</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <h2>Every motion program it ran.</h2>
+    <p class="sub" id="progSub"></p>
+    <div class="switch ptabs" id="pswitch"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <h2>From blind top-shelf FOV to 90% category-matched floor-to-shelf restocking.</h2>
+    <p class="sub">Across 1 floor-squat calibration run (G1) and 10 complete full-task trials (Trials 1–10), SIMON reaches 91% floor grasp reliability (10/11), 100% top-shelf placement once grasped (9/9), and 90% full-task semantic category restocking (9/10) across Blue &amp; Green Lay’s, Gimme Seaweed, Grandma’s Cookies, and sideways Orange Ruffles.</p>
+    <div class="kgrid" id="kgrid"></div>
+    <div class="charts two">
+      <div class="chart" id="cStages"></div>
+      <div class="chart" id="cLast5"></div>
+      <div class="chart span" id="cMinutes"></div>
+      <div class="chart span" id="cTokens"></div>
+    </div>
+    <details class="tv" open><summary>Every trial, as a table</summary><div id="tables"></div></details>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>How it was measured.</h2>
+    <div class="method" id="methodText"></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</section>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="tipbox" id="tip"></div>
+
+<script src="data/snack.js"></script>
+<script src="../embed.js"></script>
+<script src="../load_note.js"></script>
+<script src="../play_overlay.js"></script>
+<script src="../live_analytics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

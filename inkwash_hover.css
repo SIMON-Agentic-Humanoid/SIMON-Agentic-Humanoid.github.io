@@ -1,0 +1,422 @@
+:root.ink {
+  --brush-red: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.1 1.75' result='m'/><feComposite in='SourceGraphic' in2='m' operator='in'/></filter><path d='M2 6 C 30 2.5, 70 7, 118 4 L 118 6.5 C 80 9, 40 6.5, 2 8.5 Z' fill='%23b23a2a' filter='url(%23d)'/></svg>");
+  --brush-paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.1 1.75' result='m'/><feComposite in='SourceGraphic' in2='m' operator='in'/></filter><path d='M2 6 C 30 2.5, 70 7, 118 4 L 118 6.5 C 80 9, 40 6.5, 2 8.5 Z' fill='%23e07a62' filter='url(%23d)'/></svg>");
+  --bloom-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='b' x='-20%' y='-20%' width='140%' height='140%'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='14' result='t'/><feDisplacementMap in='SourceGraphic' in2='t' scale='38'/><feGaussianBlur stdDeviation='6'/></filter><circle cx='100' cy='100' r='62' fill='white' filter='url(%23b)'/></svg>");
+}
+@property --io { syntax: "<number>"; inherits: false; initial-value: 0; }
+.ink .run-tab,
+.ink .hl-card,
+.ink .film,
+.ink .kpi-card,
+.ink .drawer,
+.ink .mod-tile,
+.ink .lsm-ms-card {
+  --bloom:
+    radial-gradient(
+      260px 180px at var(--ix, 50%) var(--iy, 50%),
+      rgba(241, 235, 221, calc(0.13 * var(--io))),
+      rgba(241, 235, 221, calc(0.045 * var(--io))) 52%,
+      transparent 76%);
+}
+.ink .sec--light .film,
+.ink .sec--light .kpi-card,
+.ink .sec--light .drawer,
+.ink .sec--light .mod-tile,
+.ink .lsm-ms-card {
+  --bloom:
+    radial-gradient(
+      260px 180px at var(--ix, 50%) var(--iy, 50%),
+      rgba(29, 27, 23, calc(0.085 * var(--io))),
+      rgba(29, 27, 23, calc(0.03 * var(--io))) 54%,
+      transparent 76%);
+}
+.ink .is-inked {
+  --io: 1;
+}
+.ink .run-tab {
+  border-radius: 4px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background:
+    var(--bloom),
+    var(--ink-grain),
+    linear-gradient(
+      160deg,
+      #24221d,
+      #1a1915);
+  border: 1px solid rgba(241, 235, 221, 0.16);
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.8);
+  transition:
+    --io 0.5s ease,
+    transform 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+.ink .run-tab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(241, 235, 221, 0.42);
+  background:
+    var(--bloom),
+    var(--ink-grain),
+    linear-gradient(
+      160deg,
+      #282620,
+      #1c1b17);
+  box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.9);
+}
+.ink .run-tab.is-active {
+  border-color: rgba(224, 122, 98, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(224, 122, 98, 0.25), 0 18px 36px -22px rgba(0, 0, 0, 0.85);
+  background:
+    var(--bloom),
+    var(--ink-grain),
+    linear-gradient(
+      160deg,
+      #2a241d,
+      #1c1a16);
+}
+.ink .run-tab-thumb {
+  border-radius: var(--r-chip);
+}
+.ink .run-tab-glyph {
+  border-radius: var(--r-chip);
+  background: rgba(23, 22, 19, 0.78);
+  border-color: rgba(241, 235, 221, 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ink .run-tab:hover .run-tab-glyph {
+  background: #f1ebdd;
+  border-color: #f1ebdd;
+  color: #1d1b17;
+}
+.ink .run-tab-cta-play,
+.ink .run-tab-cta-live {
+  border-radius: var(--r-chip) !important;
+  box-shadow: none !important;
+}
+.ink .run-tab-cta-play {
+  background: rgba(241, 235, 221, 0.08) !important;
+  border-color: rgba(241, 235, 221, 0.36) !important;
+  color: #efe8d8 !important;
+}
+.ink .run-tab:hover .run-tab-cta-play {
+  background: #f1ebdd !important;
+  border-color: #f1ebdd !important;
+  color: #1d1b17 !important;
+}
+.ink .run-tab-title,
+.ink .run-tab b {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.ink .hl-card,
+.ink .film,
+.ink .kpi-card {
+  border-radius: var(--r-card);
+}
+.ink .hl-card {
+  background:
+    var(--bloom),
+    var(--ink-grain),
+    linear-gradient(
+      180deg,
+      #211f1b,
+      #191815);
+  border-color: rgba(241, 235, 221, 0.12);
+  transition:
+    --io 0.5s ease,
+    transform 0.28s ease,
+    border-color 0.25s,
+    box-shadow 0.28s ease;
+}
+.ink .hl-card:hover,
+.ink .hl-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(241, 235, 221, 0.40);
+  box-shadow: 0 22px 42px -22px rgba(0, 0, 0, 0.9);
+}
+.ink .film:hover {
+  border-color: rgba(241, 235, 221, 0.40);
+}
+.ink .film[aria-selected=true] {
+  border-color: rgba(224, 122, 98, 0.75);
+  background: var(--card);
+}
+.ink .sec--light .film:hover {
+  border-color: rgba(29, 27, 23, 0.42);
+  box-shadow: 0 16px 30px -20px rgba(29, 27, 23, 0.6);
+}
+.ink .clip {
+  border-radius: var(--r-media);
+}
+.ink .clip:hover,
+.ink .clip:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(241, 235, 221, 0.45);
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.85);
+}
+.ink .sec--light .clip:hover,
+.ink .sec--light .clip:focus-visible {
+  box-shadow: 0 18px 34px -20px rgba(29, 27, 23, 0.6);
+}
+.ink .kpi-card:hover {
+  border-color: rgba(241, 235, 221, 0.40);
+  background: var(--card-2);
+}
+.ink .kpi-card.is-active {
+  border-color: rgba(224, 122, 98, 0.7);
+  background: var(--card-2);
+  box-shadow: none;
+}
+.ink .view:not(.slot-main):hover {
+  border-color: rgba(241, 235, 221, 0.5);
+}
+.ink .btn-pill,
+.ink .run-chap,
+.ink .chip-btn,
+.ink .link-chip,
+.ink .session-chapters button,
+.ink .lb-stage-tab,
+.ink .ls-tabs button,
+.ink .hl-jump,
+.ink .rs2-tool,
+.ink .seg button,
+.ink .nav-links a:not(.btn-pill),
+.ink .lsm-more summary {
+  background-image: var(--brush-red) !important;
+  background-repeat: no-repeat !important;
+  background-position: 14% calc(100% - 3px) !important;
+  background-size: 0% 5px !important;
+  transition:
+    background-size 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s,
+    color 0.22s,
+    background-color 0.22s;
+}
+.ink .sec:not(.sec--light) .btn-pill,
+.ink .run-chap,
+.ink .hero .btn-pill,
+.ink .sec:not(.sec--light) .chip-btn,
+.ink .lb-stage-tab,
+.ink .ls-tabs button,
+.ink .hl-jump {
+  background-image: var(--brush-paper) !important;
+}
+.ink .sec--light .chip-btn,
+.ink .sec--light .link-chip,
+.ink .sec--light .ls-tabs button,
+.ink .sec--light .hl-jump {
+  background-image: var(--brush-red) !important;
+}
+.ink .btn-pill:hover,
+.ink .run-chap:hover,
+.ink .chip-btn:hover,
+.ink .link-chip:hover,
+.ink .session-chapters button:hover,
+.ink .lb-stage-tab:hover,
+.ink .ls-tabs button:hover,
+.ink .hl-jump:hover,
+.ink .rs2-tool:hover,
+.ink .seg button:hover,
+.ink .nav-links a:not(.btn-pill):hover,
+.ink .lsm-more summary:hover {
+  background-size: 72% 5px !important;
+}
+.ink .btn-pill--solid:hover,
+.ink .seg button[aria-selected=true],
+.ink .seg button[aria-pressed=true],
+.ink .run-chap.is-on {
+  background-size: 0% 5px !important;
+}
+.ink .btn-pill--solid:hover {
+  filter: none;
+  box-shadow: inset 0 0 0 1px #b23a2a;
+}
+.ink .hl-jump,
+.ink .chip-btn,
+.ink .link-chip,
+.ink .lb-stage-tab,
+.ink .session-chapters button {
+  border-radius: var(--r-chip);
+}
+.ink .sec:not(.sec--light) .hl-jump:hover,
+.ink .sec:not(.sec--light) .session-chapters button:hover,
+.ink .sec:not(.sec--light) .session-chapters button.on {
+  background-color: rgba(241, 235, 221, 0.08);
+  border-color: rgba(241, 235, 221, 0.45);
+  color: #f6efe2;
+}
+.ink .sec--light .hl-jump:hover,
+.ink .sec--light .session-chapters button:hover,
+.ink .sec--light .session-chapters button.on {
+  background-color: rgba(29, 27, 23, 0.05);
+  border-color: rgba(29, 27, 23, 0.38);
+  color: #1d1b17;
+}
+.ink .sec:not(.sec--light) .chip-btn:hover,
+.ink .sec:not(.sec--light) .link-chip:hover,
+.ink .lb-stage-tab:hover,
+.ink .sec:not(.sec--light) .ls-tabs button:hover {
+  background-color: rgba(241, 235, 221, 0.08);
+  color: #f6efe2;
+}
+.ink .sec--light .chip-btn:hover,
+.ink .sec--light .link-chip:hover,
+.ink .sec--light .ls-tabs button:hover {
+  background-color: rgba(29, 27, 23, 0.05);
+  color: #1d1b17;
+}
+.ink .author-item a::after {
+  height: 5px;
+  bottom: -6px;
+  background: var(--brush-paper) center / 100% 100% no-repeat;
+}
+.ink .author-item a:hover {
+  color: #f6efe2;
+}
+.ink .hl-arrow,
+.ink .lb-cbtn,
+.ink .lb-close,
+.ink .replay-btn,
+.ink .hs2-navbtn,
+.ink .lsm-nav,
+.ink .lb-anno-btn {
+  border-radius: 4px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ink .hl-arrow:hover,
+.ink .lb-cbtn:hover,
+.ink .lb-close:hover,
+.ink .replay-btn:hover,
+.ink .lb-anno-btn:hover {
+  background: #f1ebdd;
+  border-color: #f1ebdd;
+  color: #1d1b17;
+  box-shadow: none;
+}
+.ink .hs2-navbtn:hover:not(:disabled),
+.ink .lsm-nav:hover {
+  border-color: #b23a2a;
+  color: #b23a2a;
+}
+.ink .ctrl-circle:hover {
+  transform: none;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.6), 0 0 0 4px rgba(241, 235, 221, 0.18);
+}
+.ink .ctrl-circle.ghost:hover {
+  background: rgba(241, 235, 221, 0.14);
+}
+.ink .bar:hover .segc:not(.on):not(.is-idle) {
+  opacity: 0.9;
+}
+.ink .bar .track::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 0;
+  opacity: var(--hover-op, 0);
+  transition: opacity 0.3s ease;
+  background:
+    radial-gradient(
+      70px 26px at var(--hover-x, -240px) 50%,
+      rgba(29, 27, 23, 0.16),
+      rgba(29, 27, 23, 0.05) 55%,
+      transparent 80%);
+  mix-blend-mode: multiply;
+}
+.ink .tstrip .d:hover {
+  filter: none;
+  opacity: 0.85;
+}
+.ink .lsm-run:hover,
+.ink .lsm-run:focus-visible {
+  box-shadow: 0 0 0 2.5px #2f6e62;
+}
+.ink .lsm-run.no:hover,
+.ink .lsm-run.no:focus-visible {
+  box-shadow: inset 0 0 0 2px #a8362a, 0 0 0 2.5px #a8362a;
+}
+.ink .film {
+  background: var(--bloom), var(--card);
+  transition:
+    --io 0.5s ease,
+    transform 0.25s ease,
+    border-color 0.25s;
+}
+.ink .kpi-card {
+  background: var(--bloom), var(--card);
+  transition:
+    --io 0.5s ease,
+    border-color 0.28s,
+    transform 0.22s;
+}
+.ink .kpi-card:hover,
+.ink .kpi-card.is-active {
+  background: var(--bloom), var(--card-2);
+}
+.ink .drawer {
+  background: var(--bloom), rgba(241, 235, 221, 0.03);
+  transition: --io 0.5s ease, border-color 0.25s;
+}
+.ink .sec--light .drawer {
+  background:
+    var(--bloom),
+    var(--paper-grain),
+    rgba(247, 242, 231, 0.7);
+}
+.ink .mod-tile {
+  background: var(--bloom), rgba(247, 242, 231, 0.65) !important;
+  transition: --io 0.5s ease;
+}
+.ink .lsm-ms-card {
+  background-image: var(--bloom);
+  transition: --io 0.5s ease;
+}
+.ink .mod-tiles {
+  gap: 14px clamp(16px, 2vw, 26px);
+}
+.ink .mod-tiles .mod-tile {
+  --pw: var(--wc-mal, none);
+  --pb: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.1 1.75' result='m'/><feComposite in='SourceGraphic' in2='m' operator='in'/></filter><path d='M2 6 C 30 2.5, 70 7, 118 4 L 118 6.5 C 80 9, 40 6.5, 2 8.5 Z' fill='%232f6e62' filter='url(%23d)'/></svg>");
+  gap: 7px;
+  padding: 17px 20px 18px;
+  border-radius: var(--r-card, 12px);
+  border: 1px solid rgba(29, 27, 23, 0.12) !important;
+  background:
+    var(--bloom),
+    linear-gradient(rgba(247, 242, 231, 0.78), rgba(247, 242, 231, 0.78)),
+    var(--pw) left top / 100% 100% no-repeat,
+    var(--paper-grain),
+    #f7f2e7 !important;
+  box-shadow: inset 0 0 0 4px rgba(251, 248, 241, 0.55), 0 1px 2px rgba(29, 27, 23, 0.05);
+}
+.ink .mod-tiles .mod-tile:nth-child(2) {
+  --pw: var(--wc-azu, none);
+  --pb: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.1 1.75' result='m'/><feComposite in='SourceGraphic' in2='m' operator='in'/></filter><path d='M2 6 C 30 2.5, 70 7, 118 4 L 118 6.5 C 80 9, 40 6.5, 2 8.5 Z' fill='%232e5470' filter='url(%23d)'/></svg>");
+}
+.ink .mod-tiles .mod-tile:nth-child(3) {
+  --pw: var(--wc-och, none);
+  --pb: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.12' numOctaves='2' seed='5'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.1 1.75' result='m'/><feComposite in='SourceGraphic' in2='m' operator='in'/></filter><path d='M2 6 C 30 2.5, 70 7, 118 4 L 118 6.5 C 80 9, 40 6.5, 2 8.5 Z' fill='%238a5a1f' filter='url(%23d)'/></svg>");
+}
+.ink .mod-tiles .mod-tile b {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--ink-1);
+  padding-bottom: 11px;
+  background: var(--pb) no-repeat 0 100% / 66px 7px;
+}
+.ink .mod-tiles .mod-tile span {
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fg-2);
+}

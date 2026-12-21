@@ -1,0 +1,1858 @@
+:root.ink {
+  --is-paper: #f7f2e7;
+  --is-paper-2: #fbf8f1;
+  --is-paper-3: #efe8da;
+  --is-ink: #1d1b17;
+  --is-ink-2: #3f3a33;
+  --is-ink-3: #5c554b;
+  --is-hair: rgba(29, 27, 23, 0.12);
+  --is-hair-2: rgba(29, 27, 23, 0.24);
+  --is-hair-3: rgba(29, 27, 23, 0.44);
+  --is-mal: var(--pg-mal, #23917a);
+  --is-mal-d: var(--pg-mal-deep, #1d6b5a);
+  --is-azu: var(--pg-azu, #2f6fba);
+  --is-och: var(--pg-och, #b0821f);
+  --is-och-d: var(--pg-och-deep, #7f5c12);
+  --is-dai: var(--pg-dai, #3d4656);
+  --is-ver: var(--pg-cin, #c2302f);
+  --is-ver-d: var(--pg-cin-deep, #9e2622);
+  --is-rouge: #c86a93;
+  --is-ours: var(--pg-ours, #c0462e);
+  --is-ours-d: var(--pg-ours-deep, #9a3522);
+  --is-q-azu: #8aa5c8;
+  --is-q-och: #b89558;
+  --is-q-ink: #6b665f;
+  --is-serif:
+    "Cormorant",
+    "Marcellus",
+    Georgia,
+    serif;
+  --is-book:
+    "Newsreader",
+    "Iowan Old Style",
+    Georgia,
+    serif;
+  --is-mono:
+    "Ubuntu Mono",
+    ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  --is-plate: inset 0 0 0 4px rgba(251, 248, 241, 0.7), inset 0 0 0 5px rgba(29, 27, 23, 0.07);
+  --is-swipe: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'><filter id='d' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.55 0.09' numOctaves='2' seed='8'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.32'/><feComposite in='SourceGraphic' operator='in'/></filter><path d='M3 5 C 90 2.5, 250 4, 397 3.2 L 398 26 C 260 27.8, 110 26.4, 2 27.4 Z' fill='%23d8a72a' fill-opacity='0.20' filter='url(%23d)'/></svg>");
+  --is-vrule: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 120' preserveAspectRatio='none'><filter id='d'><feTurbulence type='fractalNoise' baseFrequency='0.12 0.9' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.6'/><feComposite in='SourceGraphic' operator='in'/></filter><path d='M2.2 1 C 3.4 30, 1.6 80, 2.6 119 L 5.4 118.4 C 5.9 80, 6.2 40, 5.6 1.6 Z' fill='%239a3522' fill-opacity='0.8' filter='url(%23d)'/></svg>");
+}
+.ink #results .rs2-more,
+.ink #results .rs2-card,
+.ink #heros .hs2-what,
+.ink :where(#sim2real) .pv2a-box,
+.ink #cite .bib {
+  --bloom:
+    radial-gradient(
+      260px 180px at var(--ix, 50%) var(--iy, 50%),
+      rgba(29, 27, 23, calc(0.07 * var(--io))),
+      rgba(29, 27, 23, calc(0.025 * var(--io))) 54%,
+      transparent 76%);
+  transition:
+    --io 0.5s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ink #results .sec-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.ink #results .subline {
+  max-width: 58em;
+  text-wrap: pretty;
+}
+.ink #results .rs2-plot.is-block .rs2-card {
+  max-width: none;
+}
+.ink #results .rs2-plot.is-block .rs2-quote,
+.ink #results .rs2-plot.is-block .rs2-changed,
+.ink #results .rs2-plot.is-block .rs2-also2 {
+  max-width: none;
+}
+.ink #results .rs2-plot.is-block ~ .rs2-cap--p1 {
+  max-width: none;
+}
+.ink #results .rs2-title {
+  font-family: var(--is-serif);
+  font-size: 19.5px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+}
+.ink #results .rs2-key {
+  font-family: var(--is-book);
+  font-size: 13px;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-key b {
+  font-weight: 500;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2 .rs2-keymark {
+  fill: var(--is-paper-2);
+  stroke: var(--is-ours);
+  stroke-width: 1.25;
+}
+.ink #results .rs2 svg .rs2-keynum {
+  font-family: var(--is-book);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--is-ink);
+}
+.ink #results .rs2-legend {
+  font-family: var(--is-book);
+  font-size: 13px;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2-legend b {
+  color: var(--is-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ink #results .rs2 svg text {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  fill: var(--is-ink-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ink #results .rs2 .rs2-axt {
+  font-size: 13px;
+  fill: var(--is-ink-2);
+}
+.ink #results .rs2 .rs2-grid-l {
+  stroke: rgba(29, 27, 23, 0.30);
+  stroke-width: 1.15;
+  stroke-dasharray: 0.01 4;
+  stroke-linecap: round;
+  shape-rendering: geometricPrecision;
+}
+.ink #results .rs2 .rs2-base {
+  stroke: rgba(29, 27, 23, 0.62);
+}
+.ink #results .rs2 .rs2-end {
+  font-size: 13px;
+  fill: var(--is-ink-2);
+}
+.ink #results .rs2 .rs2-end-v,
+.ink #results .rs2 .rs2-end--simon .rs2-end-n {
+  font-weight: 600;
+  fill: var(--is-ink);
+}
+.ink #results .rs2 .rs2-band {
+  fill: rgba(192, 70, 46, 0.13);
+  stroke: rgba(192, 70, 46, 0.42);
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;
+}
+.ink #results .rs2 .rs2-band--ctx {
+  fill: rgba(138, 165, 200, 0.18);
+  stroke: rgba(138, 165, 200, 0.5);
+}
+.ink #results .rs2 .rs2-ln--simon {
+  stroke: var(--is-ours);
+  stroke-width: 2.7;
+}
+.ink #results .rs2 .rs2-ln--run {
+  stroke: var(--is-ours);
+  stroke-width: 1;
+  stroke-opacity: 0.9;
+}
+.ink #results .rs2-fig--p1 .rs2-ln--ctx,
+.ink #results .rs2-fig--p2 .rs2-ln--ctx {
+  stroke: var(--is-q-azu);
+  stroke-width: 1.5;
+}
+.ink #results .rs2-fig--p1 .rs2-ln--ctx.rs2-ln--dash {
+  stroke: var(--is-q-och);
+  stroke-dasharray: 6 4;
+}
+.ink #results .rs2-fig--p1 .rs2-ln--ctx.rs2-ln--dot {
+  stroke: var(--is-q-ink);
+  stroke-width: 1.7;
+}
+.ink #results .rs2 .rs2-dot {
+  stroke: #f1ebdd;
+  stroke-width: 2.2;
+}
+.ink #results .rs2 .rs2-dot--simon {
+  fill: var(--is-ours);
+}
+.ink #results .rs2-fig--p1 circle.rs2-dot:nth-of-type(2) {
+  fill: var(--is-q-och);
+}
+.ink #results .rs2-fig--p1 circle.rs2-dot:nth-of-type(3) {
+  fill: var(--is-q-azu);
+}
+.ink #results .rs2-fig--p1 circle.rs2-dot:nth-of-type(4) {
+  fill: var(--is-q-ink);
+}
+.ink #results .rs2-mark span {
+  width: 20px;
+  height: 20px;
+  background: var(--is-paper-2);
+  color: var(--is-ink);
+  border: 1.25px solid var(--is-ours);
+  box-shadow: 0 0 0 2px #f1ebdd;
+  font-family: var(--is-book);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.2s ease;
+}
+.ink #results .rs2-mark:hover span {
+  border-color: var(--is-ink);
+  box-shadow: 0 0 0 2px #f1ebdd, 0 0 0 3.5px rgba(29, 27, 23, 0.32);
+}
+.ink #results .rs2-mark[aria-expanded=true] span {
+  background: var(--is-ours-d);
+  border-color: var(--is-ours-d);
+  color: var(--is-paper-2);
+}
+.ink #results .rs2-mark:focus-visible span {
+  outline: 1.5px solid var(--is-ink);
+  outline-offset: 3px;
+}
+.ink #results .rs2-card {
+  background:
+    var(--bloom),
+    var(--paper-grain),
+    var(--is-paper-2);
+  color: var(--is-ink-2);
+  border: 1px solid rgba(29, 27, 23, 0.26);
+  border-radius: var(--r-card, 12px);
+  box-shadow: var(--is-plate), 0 16px 34px -20px rgba(29, 27, 23, 0.5);
+  font-family: var(--is-book);
+  font-size: 13px;
+}
+.ink #results .rs2-plot.is-block .rs2-card {
+  box-shadow: var(--is-plate);
+}
+.ink #results .rs2-num,
+.ink #results .rs2-ex .rs2-num {
+  background: var(--is-ours-d);
+  color: var(--is-paper-2);
+  font-family: var(--is-book);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ink #results .rs2-where {
+  font-family: var(--is-book);
+  font-size: 13px;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-where b {
+  font-family: var(--is-serif);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+}
+.ink #results .rs2-lab {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-id {
+  font-family: var(--is-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--is-ink-2);
+  border: 1px solid rgba(29, 27, 23, 0.30);
+  border-radius: var(--r-in, 6px);
+  background: rgba(247, 242, 231, 0.8);
+  padding: 0 6px;
+}
+.ink #results .rs2-src {
+  font-family: var(--is-book);
+  font-size: 12px;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-quote {
+  border-left: 0;
+  border-radius: 2px var(--r-in, 6px) var(--r-in, 6px) 2px;
+  padding: 6px 11px 7px 15px;
+  background: var(--is-vrule) 2px 0 / 4px 100% no-repeat, rgba(29, 27, 23, 0.03);
+}
+.ink #results .rs2-quote p {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: 0;
+  color: var(--is-ink);
+}
+.ink #results .rs2-thumb,
+.ink #results .rs2-zoom-btn {
+  border-radius: var(--r-media, 9px);
+  background: var(--is-paper-3);
+}
+.ink #results .rs2-thumb img,
+.ink #results .rs2-zoom-btn img {
+  border-radius: var(--r-media, 9px);
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 23, 0.28),
+    0 0 0 4px #f2ebdc,
+    0 0 0 5px rgba(29, 27, 23, 0.10);
+}
+.ink #results .rs2-thumb {
+  transition: transform 0.2s ease;
+}
+.ink #results .rs2-thumb:hover img {
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 23, 0.5),
+    0 0 0 4px #f2ebdc,
+    0 0 0 5px rgba(178, 58, 42, 0.45);
+}
+.ink #results .rs2-pic figcaption {
+  font-family: var(--is-book);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2-zoom figcaption {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2-changed,
+.ink #results .rs2-also2 {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2-tool {
+  border-radius: var(--r-btn, 12px);
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-tool:hover {
+  background-color: rgba(29, 27, 23, 0.06);
+  color: var(--is-ink);
+}
+.ink #results .rs2-tool[aria-disabled=true],
+.ink #results .rs2-tool[aria-disabled=true]:hover {
+  color: rgba(29, 27, 23, 0.36);
+  border-color: var(--is-hair);
+  background-color: transparent;
+  background-size: 0% 5px !important;
+}
+.ink #results .rs2-plot.is-block .rs2-tool {
+  border-color: var(--is-hair-2);
+}
+.ink #results .rs2-count {
+  font-family: var(--is-book);
+  font-size: 13px;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--is-ink-2);
+}
+.ink #results .rs2-cap {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-ex {
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-ex q {
+  color: var(--is-ink-2);
+  font-weight: 500;
+}
+.ink #results .rs2-also {
+  font-family: var(--is-book);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--is-ink-2);
+  border-top-color: var(--is-hair);
+}
+.ink #results .rs2-also a {
+  color: var(--is-mal-d);
+  font-weight: 500;
+  text-decoration-color: rgba(29, 107, 90, 0.5);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.ink #results .rs2-also a:hover {
+  color: var(--is-ver-d);
+  text-decoration-color: rgba(194, 48, 47, 0.6);
+}
+.ink #results #rs2-retarget:target > p:first-child {
+  border-left: 0;
+  background: var(--is-vrule) 0 0 / 4px 100% no-repeat;
+}
+.ink #results .rs2-table {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  color: var(--is-ink-2);
+  border-top: 1.5px solid rgba(29, 27, 23, 0.8);
+  border-bottom: 1.5px solid rgba(29, 27, 23, 0.8);
+}
+.ink #results .rs2-table th,
+.ink #results .rs2-table td {
+  border-bottom-color: var(--is-hair);
+}
+.ink #results .rs2-table thead th {
+  padding-top: 7px;
+  font-family: var(--font);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--is-ink-3);
+  border-bottom: 1px solid rgba(29, 27, 23, 0.5);
+}
+.ink #results .rs2-table tr.rs2-grp th {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--is-ink-3);
+  border-bottom-color: var(--is-hair-2);
+}
+.ink #results .rs2-table tr.is-strong {
+  background: var(--is-swipe) center / 100% 100% no-repeat;
+}
+.ink #results .rs2-table tr.is-strong th,
+.ink #results .rs2-table tr.is-strong td {
+  color: var(--is-ink);
+  font-weight: 600;
+}
+.ink #results .rs2-note {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-table--full tbody th[scope=row],
+.ink #results .rs2-table--full thead th:first-child {
+  background-color: transparent;
+}
+@media (max-width: 759px) {
+  .ink #results .rs2-table--full tbody th[scope=row],
+  .ink #results .rs2-table--full thead th:first-child {
+    background-color: #f6f1e5;
+  }
+  .ink #results .rs2-table--full tbody th[scope=row]::after,
+  .ink #results .rs2-table--full thead th:first-child::after {
+    background:
+      linear-gradient(
+        90deg,
+        #f6f1e5,
+        transparent);
+  }
+}
+.ink #results .rs2-more {
+  margin-top: 30px;
+  border: 1px solid var(--is-hair-2);
+  border-radius: var(--r-card, 12px);
+  background:
+    var(--bloom),
+    var(--paper-grain),
+    rgba(247, 242, 231, 0.74);
+  box-shadow: var(--is-plate);
+}
+.ink #results .rs2-more:not([open]):hover {
+  border-color: var(--is-hair-3);
+}
+.ink #results .rs2-more > summary {
+  padding: 15px 22px;
+}
+.ink #results .rs2 .rs2-more > summary:focus-visible {
+  border-radius: calc(var(--r-card, 12px) - 3px);
+}
+.ink #results .rs2-more-title {
+  font-family: var(--is-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+  align-items: baseline;
+}
+.ink #results .rs2-more-title small {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--is-ink-3);
+}
+.ink #results .rs2-plus {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--is-hair-3);
+  color: var(--is-ink);
+  font-family: var(--is-book);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  transition:
+    transform 0.28s var(--ease-out, ease),
+    border-color 0.2s,
+    color 0.2s;
+}
+.ink #results .rs2-more > summary:hover .rs2-plus {
+  border-color: var(--is-ver);
+  color: var(--is-ver);
+}
+.ink #results .rs2-more-body {
+  border-top: 1px solid var(--is-hair);
+  padding: 16px 22px 24px;
+}
+.ink #heros {
+  --hs2-heros: var(--is-ink);
+  --hs2-sonic: var(--is-ink);
+  --hs2-res: var(--is-och-d);
+  --hs2-c-heros: #c0462e;
+  --hs2-c-sonic: #146ea9;
+  --hs2-c-holo: #01825b;
+  --hs2-c-holol: #6cc57f;
+  --hs2-c-scale: #734175;
+  --hs2-c-meta: #2cb4f4;
+  --hs2-c-hgpt: #897dd8;
+  --hs2-c-scene: #d7789d;
+  --hs2-c-anchor: #c88826;
+  --hs2-c-hero: #2b2924;
+  --hs2-c-gac: #1b1fa1;
+  --hs2-tint: rgba(29, 27, 23, 0.05);
+  --hs2-hair: var(--is-hair-2);
+}
+.ink #heros .subline {
+  max-width: 530px;
+  text-wrap: pretty;
+}
+@media (max-width: 1219.98px) {
+  .ink #heros .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .ink #heros .subline {
+    max-width: 58em;
+  }
+}
+.ink #heros .hs2-title {
+  font-family: var(--is-serif);
+  font-size: 19.5px;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+}
+.ink #heros .hs2-cap {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-cap b {
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-what-text p b.hs2-delta {
+  font-weight: 700;
+  color: #b23a2a;
+}
+.ink #heros .hs2-what {
+  border-radius: var(--r-card, 12px);
+  border: 1px solid var(--is-hair-2);
+  background:
+    var(--bloom),
+    linear-gradient(rgba(247, 242, 231, 0.52), rgba(247, 242, 231, 0.52)),
+    var(--wc-azu, none) center / 100% 100% no-repeat,
+    var(--paper-grain),
+    var(--paper-fibre),
+    var(--is-paper);
+  box-shadow: inset 0 0 0 5px rgba(251, 248, 241, 0.75), inset 0 0 0 6px rgba(29, 27, 23, 0.08);
+}
+.ink #heros .hs2-what-title {
+  font-family: var(--is-serif);
+  font-size: clamp(21px, 1.7vw, 24px);
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+}
+.ink #heros .hs2-what-title .hs2-global {
+  color: #b23a2a;
+}
+.ink #heros .hs2-what-text p {
+  font-family: var(--is-book);
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-what-pair > div {
+  border-radius: var(--r-media, 9px);
+  background: var(--is-paper-3);
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.26);
+}
+.ink #heros .hs2-what-lab {
+  border-radius: var(--r-in, 6px);
+  background: rgba(247, 242, 231, 0.94);
+  box-shadow: 0 0 0 0.75px rgba(29, 27, 23, 0.3);
+  color: var(--is-ink);
+}
+.ink #heros .hs2-what-lab small {
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-key--h {
+  background: #c0462e;
+}
+.ink #heros .hs2-key--s {
+  background: #a5627a;
+  border-radius: 1px;
+}
+.ink #heros .hs2-trk-legend {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-trk-legend li {
+  margin: 3px 9px;
+}
+.ink #heros svg [fill="#0a6a77"] {
+  fill: var(--hs2-c-heros);
+}
+.ink #heros svg [stroke="#0a6a77"] {
+  stroke: var(--hs2-c-heros);
+}
+.ink #heros svg [fill="#bf7b94"] {
+  fill: var(--hs2-c-sonic);
+}
+.ink #heros svg [stroke="#bf7b94"] {
+  stroke: var(--hs2-c-sonic);
+}
+.ink #heros svg [fill="#5c6068"] {
+  fill: var(--hs2-c-holo);
+}
+.ink #heros svg [stroke="#5c6068"] {
+  stroke: var(--hs2-c-holo);
+}
+.ink #heros svg [fill="#acb1b9"] {
+  fill: var(--hs2-c-holol);
+}
+.ink #heros svg [stroke="#acb1b9"] {
+  stroke: var(--hs2-c-holol);
+}
+.ink #heros svg [fill="#a68346"] {
+  fill: var(--hs2-c-scale);
+}
+.ink #heros svg [stroke="#a68346"] {
+  stroke: var(--hs2-c-scale);
+}
+.ink #heros svg [fill="#6d88c0"] {
+  fill: var(--hs2-c-meta);
+}
+.ink #heros svg [stroke="#6d88c0"] {
+  stroke: var(--hs2-c-meta);
+}
+.ink #heros svg [fill="#6c9762"] {
+  fill: var(--hs2-c-hgpt);
+}
+.ink #heros svg [stroke="#6c9762"] {
+  stroke: var(--hs2-c-hgpt);
+}
+.ink #heros svg [fill="#2e5297"] {
+  fill: var(--hs2-c-scene);
+}
+.ink #heros svg [stroke="#2e5297"] {
+  stroke: var(--hs2-c-scene);
+}
+.ink #heros svg [fill="#556e0a"] {
+  fill: var(--hs2-c-anchor);
+}
+.ink #heros svg [stroke="#556e0a"] {
+  stroke: var(--hs2-c-anchor);
+}
+.ink #heros .hs2-trk-legend [stroke="#fff"] {
+  stroke: #f1ebdd;
+}
+.ink #heros .hs2-trk-legend [fill="#fff"] {
+  fill: #f1ebdd;
+}
+.ink #heros .hs2-trk-svg [stroke="#fff"] {
+  stroke: #f8f4ea;
+}
+.ink #heros .hs2-trk-svg [fill="#fff"] {
+  fill: #f8f4ea;
+}
+.ink #heros .hs2-dots-svg,
+.ink #heros .hs2-cdf-plot > svg {
+  font-family: var(--is-book);
+}
+.ink #heros .hs2-trk-bands rect,
+.ink #heros .hs2-cdf-band {
+  fill: #f8f4ea;
+  stroke: rgba(29, 27, 23, 0.09);
+  stroke-width: 1;
+  rx: var(--r-card, 12px);
+}
+.ink #heros .hs2-trk-grid line,
+.ink #heros .hs2-cdf-grid line {
+  stroke: rgba(29, 27, 23, 0.30);
+  stroke-width: 1.15;
+  stroke-dasharray: 0.01 4;
+  stroke-linecap: round;
+  shape-rendering: geometricPrecision;
+}
+.ink #heros .hs2-trk-grid line.is-base,
+.ink #heros .hs2-cdf-grid line.is-base {
+  stroke: rgba(29, 27, 23, 0.62);
+  stroke-width: 1;
+  stroke-dasharray: none;
+  shape-rendering: crispEdges;
+}
+.ink #heros .hs2-trk-ticks text,
+.ink #heros .hs2-cdf-ticks text {
+  font-size: 12.5px;
+  fill: var(--is-ink-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ink #heros .hs2-trk-ticks .hs2-trk-axt,
+.ink #heros .hs2-cdf-ticks .hs2-cdf-axt,
+.ink #heros .hs2-trk-labs .hs2-trk-axt {
+  font-size: 12.5px;
+  fill: var(--is-ink-3);
+}
+.ink #heros .hs2-trk-labs text {
+  font-size: 13.5px;
+  fill: var(--is-ink-2);
+}
+.ink #heros .hs2-trk-svg.hs2-dots-svg--narrow .hs2-trk-ticks text {
+  font-size: 10.5px;
+}
+.ink #heros .hs2-trk-svg.hs2-dots-svg--narrow .hs2-trk-labs text {
+  font-size: 12.5px;
+}
+.ink #heros .hs2-trk-stems line {
+  stroke: var(--hs2-c-heros);
+  stroke-width: 2.4;
+  stroke-opacity: 0.92;
+  stroke-linecap: round;
+}
+.ink #heros .hs2-trk-svg circle[fill="#0a6a77"] {
+  r: 5px;
+}
+.ink #heros .hs2-cdf-curves path {
+  stroke-width: 1.8;
+}
+.ink #heros .hs2-cdf-curves .k-heros {
+  stroke-width: 2.8;
+}
+.ink #heros .hs2-cdf-meds [stroke="#fff"] {
+  stroke: #f8f4ea;
+}
+.ink #heros .hs2-cdf-meds [fill="#fff"] {
+  fill: #f8f4ea;
+}
+.ink #heros .hs2-cdf-meds [paint-order=stroke] {
+  stroke-width: 4;
+}
+.ink #heros .hs2-dots :is(.hs2-cdf-curves path, .hs2-cdf-meds > g, .hs2-dots-marks > *, .hs2-trk-stems line, .hs2-trk-legend li) {
+  transition: opacity 0.16s ease;
+}
+.ink #heros .hs2-dots[data-hl] :is(.hs2-cdf-curves path, .hs2-cdf-meds > g, .hs2-dots-marks > *, .hs2-trk-stems line) {
+  opacity: 0.22;
+}
+.ink #heros .hs2-dots[data-hl] .hs2-trk-legend li[data-k] {
+  opacity: 0.5;
+}
+.ink #heros .hs2-dots[data-hl=heros] .k-heros,
+.ink #heros .hs2-dots[data-hl=heros] .hs2-trk-legend li[data-k=heros] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=sonic10] .k-sonic10,
+.ink #heros .hs2-dots[data-hl=sonic10] .hs2-trk-legend li[data-k=sonic10] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=sonic11] .k-sonic11,
+.ink #heros .hs2-dots[data-hl=sonic11] .hs2-trk-legend li[data-k=sonic11] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=holog] .k-holog,
+.ink #heros .hs2-dots[data-hl=holog] .hs2-trk-legend li[data-k=holog] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=holo5] .k-holo5,
+.ink #heros .hs2-dots[data-hl=holo5] .hs2-trk-legend li[data-k=holo5] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=holol] .k-holol,
+.ink #heros .hs2-dots[data-hl=holol] .hs2-trk-legend li[data-k=holol] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=scale] .k-scale,
+.ink #heros .hs2-dots[data-hl=scale] .hs2-trk-legend li[data-k=scale] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=metatron] .k-metatron,
+.ink #heros .hs2-dots[data-hl=metatron] .hs2-trk-legend li[data-k=metatron] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=hgpt] .k-hgpt,
+.ink #heros .hs2-dots[data-hl=hgpt] .hs2-trk-legend li[data-k=hgpt] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=scenebot] .k-scenebot,
+.ink #heros .hs2-dots[data-hl=scenebot] .hs2-trk-legend li[data-k=scenebot] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=anchor1] .k-anchor1,
+.ink #heros .hs2-dots[data-hl=anchor1] .hs2-trk-legend li[data-k=anchor1] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots[data-hl=hero] .k-hero,
+.ink #heros .hs2-dots[data-hl=hero] .hs2-trk-legend li[data-k=hero] {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink #heros .hs2-dots :is(.hs2-cdf-curves path, .hs2-cdf-meds > g, .hs2-dots-marks > *, .hs2-trk-stems line, .hs2-trk-legend li) {
+    transition: none;
+  }
+}
+.ink #heros .hs2-trk-legend a,
+.ink #heros .hs2-cmp-table th a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.ink #heros .hs2-trk-legend a:hover,
+.ink #heros .hs2-cmp-table th a:hover,
+.ink #heros .hs2-trk-legend a:focus-visible,
+.ink #heros .hs2-cmp-table th a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ink #heros .hs2-trk-legend a:focus-visible,
+.ink #heros .hs2-cmp-table th a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.ink #heros .hs2-cdf-curves .k-hero {
+  stroke: var(--hs2-c-hero);
+  stroke-width: 1.6;
+}
+.ink #heros .hs2-cdf-hot .k-hero {
+  fill: var(--hs2-c-hero);
+}
+.ink #heros .hs2-cdf-curves .k-gac {
+  stroke: var(--hs2-c-gac);
+}
+.ink #heros .hs2-cdf-hot .k-gac {
+  fill: var(--hs2-c-gac);
+}
+.ink #heros .hs2-dots[data-hl=gac] .k-gac,
+.ink #heros .hs2-dots[data-hl=gac] .hs2-trk-legend li[data-k=gac] {
+  opacity: 1 !important;
+}
+.ink #heros .hs2-dots-hits circle.is-on {
+  fill: rgba(29, 27, 23, 0.10);
+}
+.ink #heros .hs2-cdf-hot circle {
+  stroke: #f8f4ea;
+}
+.ink #heros .hs2-cdf-thr line {
+  stroke: rgba(29, 27, 23, 0.55);
+  stroke-width: 1.15;
+  stroke-dasharray: 0.01 3.2;
+  stroke-linecap: round;
+}
+.ink #heros .hs2-cdf-thr text {
+  font-size: 12px;
+  fill: var(--is-ink-3);
+}
+.ink #heros .hs2-cdf-msg {
+  font-family: var(--is-book);
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-tip {
+  border-radius: var(--r-tip, 8px);
+  background: var(--paper-grain), var(--is-paper-2);
+  border: 1px solid rgba(29, 27, 23, 0.3);
+  box-shadow: 0 10px 22px -14px rgba(29, 27, 23, 0.55);
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-tip b {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--is-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ink #heros .hs2-tip small {
+  font-size: 12px;
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-seg.seg {
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--r-seg, 13px);
+  background: rgba(29, 27, 23, 0.035);
+  border: 1px solid rgba(29, 27, 23, 0.18);
+}
+.ink #heros .hs2-seg.seg button {
+  min-height: 27px;
+  padding: 0 5.5px;
+  border-radius: var(--r-seg-in, 10px);
+  font-family: var(--is-serif);
+  font-size: 12.2px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--is-ink-3);
+}
+@media (min-width: 1360px) and (max-width: 1460px) {
+  .ink #heros .hs2-trk-pair,
+  .ink #heros .hs2-trk--cdf figcaption {
+    grid-template-columns: minmax(0, 1.72fr) minmax(438px, 1fr);
+    column-gap: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .ink #heros .hs2-seg.seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 2px;
+  }
+  .ink #heros .hs2-seg.seg button {
+    width: 100%;
+    padding: 0 4px;
+    text-align: center;
+  }
+}
+.ink #heros .hs2-seg.seg button:hover {
+  color: var(--is-ink);
+  background-color: rgba(29, 27, 23, 0.04);
+}
+.ink #heros .hs2-seg.seg button[aria-pressed=true] {
+  color: var(--is-paper-2);
+  background-color: var(--is-ink);
+}
+.ink #heros .hs2-seg.seg button:focus-visible {
+  outline: 1.5px solid var(--is-mal);
+  outline-offset: 2px;
+}
+.ink #heros .hs2-line {
+  font-family: var(--is-book);
+  font-size: 15px;
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-line .hs2-h {
+  color: #b23a2a;
+  font-weight: 700;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+.ink #heros .hs2-line .hs2-s {
+  color: var(--is-ink);
+}
+.ink #heros .hs2-numbers summary {
+  font-family: var(--is-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--is-ink-2);
+  background-image: var(--brush-red);
+  background-repeat: no-repeat;
+  background-position: 18px calc(100% - 1px);
+  background-size: 0% 5px;
+  transition: background-size 0.42s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+}
+.ink #heros .hs2-numbers summary:hover {
+  color: var(--is-ink);
+  background-size: 82px 5px;
+}
+.ink #heros .hs2-cmp-scroll {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ink #heros .hs2-cmp-table {
+  font-family: var(--is-book);
+  font-size: 14px;
+  color: var(--is-ink-2);
+  border-top: 1.5px solid rgba(29, 27, 23, 0.8);
+  border-bottom: 1.5px solid rgba(29, 27, 23, 0.8);
+}
+.ink #heros .hs2-cmp-table thead th {
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--is-ink-3);
+  border-bottom: 1px solid rgba(29, 27, 23, 0.5);
+}
+.ink #heros .hs2-cmp-table thead th small {
+  color: var(--is-ink-3);
+  opacity: 1;
+}
+.ink #heros .hs2-cmp-table tbody th {
+  color: var(--is-ink);
+}
+.ink #heros .hs2-cmp-table tbody tr + tr > * {
+  border-top-color: var(--is-hair);
+}
+.ink #heros .hs2-trk-table tbody + tbody tr:first-child > * {
+  border-top-color: var(--is-hair-2);
+}
+.ink #heros .hs2-cmp-table tbody tr.is-heros {
+  background: transparent;
+}
+.ink #heros .hs2-cmp-table tbody tr.is-heros th {
+  color: var(--is-ink);
+  font-weight: 600;
+}
+.ink #heros .hs2-cmp-table tbody tr.is-heros th::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: var(--hs2-c-heros);
+  vertical-align: middle;
+}
+.ink #heros .hs2-cmp-table td b {
+  color: var(--is-ink);
+  padding: 1px 5px;
+  margin: 0 -5px;
+  background: var(--wc-gam, none) center / 100% 100% no-repeat;
+}
+.ink #heros .hs2-cmp-table td .hs2-2nd {
+  color: var(--is-ink);
+  padding: 1px 5px;
+  margin: 0 -5px;
+  background: var(--wc-azu, none) center / 100% 100% no-repeat;
+}
+.ink #heros .hs2-trk-table td sup.hs2-fn {
+  display: inline-block;
+  width: 0;
+  margin-left: 2px;
+  font-size: 10px;
+  line-height: 0;
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-trk-table tr.is-extra th,
+.ink #heros .hs2-trk-table tr.is-extra td,
+.ink #heros .hs2-trk-table sup {
+  color: var(--is-ink-3);
+}
+@media (max-width: 639.98px) {
+  .ink #heros .hs2-trk-table thead th:first-child,
+  .ink #heros .hs2-trk-table tbody th {
+    background: #f4efe3;
+  }
+  .ink #heros .hs2-trk-table tbody tr.is-heros th {
+    background: #e9ece2;
+  }
+}
+.ink #heros .hs2-films-note {
+  font-family: var(--is-book);
+  font-size: 14px;
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-navbtn {
+  background: rgba(251, 248, 241, 0.8);
+  border-color: var(--is-hair-2);
+  color: var(--is-ink-2);
+}
+.ink #heros .hs2-navbtn:disabled {
+  opacity: 0.4;
+}
+.ink #heros .hs2-row {
+  scrollbar-color: rgba(29, 27, 23, 0.28) transparent;
+}
+.ink #heros .hs2-open {
+  border-radius: var(--r-media, 9px);
+}
+.ink #heros .hs2-thumb {
+  border-radius: var(--r-media, 9px);
+  background: var(--is-paper-3);
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.30);
+  transition: box-shadow 0.25s ease;
+}
+.ink #heros .hs2-open:hover .hs2-thumb {
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.55), 0 16px 30px -20px rgba(29, 27, 23, 0.6);
+}
+.ink #heros .hs2-lab {
+  color: var(--is-ink);
+  border-radius: var(--r-in, 6px);
+  background: rgba(247, 242, 231, 0.94);
+  box-shadow: 0 0 0 0.75px rgba(29, 27, 23, 0.32);
+}
+.ink #heros .hs2-glyph {
+  background: rgba(29, 27, 23, 0.80);
+  color: #f7f2e7;
+  box-shadow: 0 0 0 1px rgba(247, 242, 231, 0.55);
+  opacity: 0.92;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.ink #heros .hs2-open:hover .hs2-glyph,
+.ink #heros .hs2-open:focus-visible .hs2-glyph {
+  opacity: 1;
+  background: #1d1b17;
+  box-shadow: 0 0 0 1px rgba(247, 242, 231, 0.7), 0 0 0 3.5px rgba(178, 58, 42, 0.6);
+}
+.ink #heros .hs2-card-title {
+  font-family: var(--is-serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: 0.004em;
+  color: var(--is-ink);
+  justify-self: start;
+  padding-bottom: 2px;
+  background-image: var(--brush-red);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 5px;
+  transition: background-size 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ink #heros .hs2-open:hover .hs2-card-title {
+  background-size: 64% 5px;
+}
+.ink #heros .hs2-card-cap {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  color: var(--is-ink-3);
+}
+.ink #heros .hs2-thumb .is-cardfilm {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s ease;
+}
+.ink #heros .hs2-card.has-frame .is-cardfilm {
+  opacity: 1;
+}
+.ink #heros .hs2-open:hover .hs2-thumb .is-cardfilm {
+  transform: scale(1.015);
+}
+.ink #heros .hs2-card.is-playing .hs2-glyph {
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.ink #heros .hs2-card.is-playing .hs2-open:hover .hs2-glyph,
+.ink #heros .hs2-card.is-playing .hs2-open:focus-visible .hs2-glyph {
+  opacity: 1;
+  transform: none;
+}
+.ink #heros .hs2-card.is-playing .hs2-glyph svg {
+  margin-left: 0;
+}
+.ink #heros .hs2-card.is-playing .hs2-glyph path {
+  d: path("M4 4H8.6V5.6H5.6V8.6H4ZM16 4V8.6H14.4V5.6H11.4V4ZM16 16H11.4V14.4H14.4V11.4H16ZM4 16V11.4H5.6V14.4H8.6V16Z");
+}
+.ink #heros .hs2-slot.is-empty {
+  border-color: var(--is-hair-3);
+}
+.ink #heros .hs2-real figcaption {
+  font-family: var(--is-book);
+  color: var(--is-ink-3);
+}
+.ink #heros .is-cjk,
+.ink .hs2-dlg .is-cjk {
+  font-family:
+    "STKaiti",
+    "Kaiti SC",
+    "KaiTi",
+    "Songti SC",
+    "STSong",
+    "Noto Serif CJK SC",
+    "Source Han Serif SC",
+    serif;
+  font-weight: 400;
+  font-size: 0.9em;
+  letter-spacing: 0.06em;
+  font-style: normal;
+}
+.ink #heros .hs2-card-title .is-cjk {
+  font-size: 0.92em;
+  letter-spacing: 0.08em;
+  margin-right: 0.04em;
+}
+@font-face {
+  font-family: "Cormorant";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/cormorant-italic-600-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url(fonts/newsreader-italic-300-600-latin.woff2) format("woff2");
+  unicode-range:
+    U+0000-00FF,
+    U+0131,
+    U+0152-0153,
+    U+02BB-02BC,
+    U+02C6,
+    U+02DA,
+    U+02DC,
+    U+0304,
+    U+0308,
+    U+0329,
+    U+2000-206F,
+    U+20AC,
+    U+2122,
+    U+2191,
+    U+2193,
+    U+2212,
+    U+2215,
+    U+FEFF,
+    U+FFFD;
+}
+.ink #heros .hs2-card-title em.is-sense,
+.ink .hs2-dlg-cap em.is-sense {
+  font-style: italic;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+.ink #heros .hs2-card-cap .is-cjk,
+.ink .hs2-dlg-cap .is-cjk {
+  font-size: 0.96em;
+  letter-spacing: 0.03em;
+}
+.ink .hs2-dlg {
+  background:
+    var(--paper-grain),
+    var(--paper-fibre),
+    rgba(241, 235, 221, 0.985);
+  color-scheme: light;
+}
+.ink .hs2-dlg::backdrop {
+  background: rgba(241, 235, 221, 0.985);
+}
+.ink .hs2-dlg-stage {
+  border: 0;
+  border-radius: var(--r-media, 9px);
+  background: #f1ebdd;
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 23, 0.40),
+    0 0 0 9px #e9e0cc,
+    0 0 0 10px rgba(29, 27, 23, 0.22),
+    0 36px 70px -40px rgba(29, 27, 23, 0.6);
+}
+.ink .hs2-dlg-stage video {
+  background: #f1ebdd;
+}
+.ink .hs2-dlg-box {
+  gap: 18px;
+}
+.ink .hs2-dlg-cap {
+  margin-top: 6px;
+  font-family: var(--is-book);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--is-ink-2);
+}
+.ink .hs2-dlg-close {
+  border-radius: var(--r-btn, 12px);
+  border: 1px solid rgba(29, 27, 23, 0.42);
+  background: rgba(251, 248, 241, 0.9);
+  color: var(--is-ink);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.ink .hs2-dlg-close:hover {
+  background: var(--is-ink);
+  color: #f7f2e7;
+  border-color: var(--is-ink);
+}
+.ink .hs2-dlg-close:focus-visible,
+.ink .hs2-lbseg button:focus-visible {
+  outline: 2px solid var(--is-mal);
+  outline-offset: 2px;
+}
+.ink .hs2-lbseg {
+  padding: 2px;
+  border-radius: var(--r-seg, 13px);
+  background: rgba(29, 27, 23, 0.035);
+  border: 1px solid rgba(29, 27, 23, 0.2);
+  font-family: var(--is-serif);
+  font-size: 14.5px;
+}
+.ink .hs2-lbseg button {
+  border-radius: var(--r-seg-in, 10px);
+  padding: 7px 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--is-ink-3);
+  transition: background-color 0.2s, color 0.2s;
+}
+.ink .hs2-lbseg button:hover {
+  color: var(--is-ink);
+  background: rgba(29, 27, 23, 0.05);
+}
+.ink .hs2-lbseg button[aria-pressed=true] {
+  background: var(--is-ink);
+  color: #f7f2e7;
+}
+.ink :where(#sim2real) .pv2a {
+  --pv2a-ring: var(--is-mal);
+}
+.ink :where(#sim2real) .pv2a-nm {
+  font-family: var(--is-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.006em;
+  color: var(--is-ink);
+}
+.ink :where(#sim2real) .pv2a-sub {
+  font-family: var(--is-book);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--is-ink-3);
+}
+.ink :where(#sim2real) .pv2a-instr q {
+  font-family: var(--is-mono);
+  font-size: min(14px, 4.2cqi);
+  letter-spacing: 0;
+  color: var(--is-ink);
+}
+.ink :where(#sim2real) .pv2a-key {
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  color: var(--is-ink-3);
+}
+.ink :where(#sim2real) .pv2a-scale img {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.24);
+}
+.ink :where(#sim2real) .pv2a-none i {
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.42);
+}
+.ink :where(#sim2real) .pv2a-pic,
+.ink :where(#sim2real) .pv2a-now {
+  border-radius: var(--r-media, 9px);
+}
+.ink :where(#sim2real) .pv2a-pic::after {
+  box-shadow: inset 0 0 0 1px rgba(29, 27, 23, 0.24);
+}
+.ink :where(#sim2real) .pv2a-pic.is-empty::after {
+  box-shadow: none;
+  border: 1px dashed rgba(29, 27, 23, 0.32);
+}
+.ink :where(#sim2real) .pv2a-wait {
+  font-family: var(--is-book);
+  font-size: 11px;
+  color: var(--is-ink-3);
+}
+.ink :where(#sim2real) .pv2a-tag {
+  background: rgba(247, 242, 231, 0.9);
+  color: var(--is-ink);
+  border-radius: var(--r-in, 6px);
+  box-shadow: 0 0 0 0.75px rgba(29, 27, 23, 0.24);
+}
+.ink :where(#sim2real) .pv2a-fbtn:hover {
+  box-shadow: inset 0 0 0 1.5px var(--is-ver);
+}
+.ink :where(#sim2real) .pv2a-fbtn:focus-visible {
+  outline: 1.5px solid var(--is-mal);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 1.5px var(--is-ver);
+}
+.ink.is-depth-ink :where(#sim2real) .pv2a-pic img,
+.ink.is-depth-ink :where(#sim2real) .pv2a-pic .pv2a-cv,
+.ink.is-depth-ink :where(#sim2real) .pv2a-scale img {
+  filter: url(#is-depth-ink);
+}
+.ink :where(#sim2real) .pv2a-box {
+  border-radius: var(--r-card, 12px);
+  background:
+    var(--bloom),
+    var(--paper-grain),
+    var(--is-paper-2);
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 23, 0.34),
+    inset 0 0 0 3px var(--is-paper-2),
+    inset 0 0 0 4px rgba(29, 27, 23, 0.10),
+    0 12px 22px -18px rgba(29, 27, 23, 0.55);
+}
+.ink :where(#sim2real) .pv2a-mod--plan .pv2a-box {
+  background:
+    var(--bloom),
+    var(--wc-mal, none) center / 100% 100% no-repeat,
+    var(--paper-grain),
+    var(--is-paper-2);
+}
+.ink :where(#sim2real) .pv2a-mod--trk .pv2a-box {
+  background:
+    var(--bloom),
+    var(--wc-azu, none) center / 100% 100% no-repeat,
+    var(--paper-grain),
+    var(--is-paper-2);
+}
+.ink :where(#sim2real) .pv2a-box b {
+  font-family: var(--is-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--is-ink);
+}
+.ink :where(#sim2real) .pv2a-box span {
+  font-family: var(--is-book);
+  font-size: min(12px, 3.5cqi);
+  letter-spacing: -0.005em;
+  color: var(--is-ink-3);
+}
+.ink :where(#sim2real) .pv2a-arr,
+.ink :where(#sim2real) .pv2a-down {
+  color: rgba(29, 27, 23, 0.78);
+}
+.ink :where(#sim2real) .pv2a-arr path:first-child {
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.ink :where(#sim2real) .pv2a-arr path:last-child {
+  d: path("M28 5 Q23.4 3.5 19.4 0.6 Q21.5 3.2 21.3 5 Q21.5 6.8 19.4 9.4 Q23.4 6.5 28 5 Z");
+}
+.ink :where(#sim2real) .pv2a-down::before {
+  width: 1.2px;
+  left: 3.9px;
+}
+.ink :where(#sim2real) .pv2a-body::before {
+  border-color: rgba(29, 27, 23, 0.72);
+  border-width: 1.25px 1.25px 1.25px 0;
+}
+.ink :where(#sim2real) .pv2a-state::after {
+  border-color: rgba(29, 27, 23, 0.72);
+  border-width: 0 1.25px 1.25px 1.25px;
+}
+.ink :where(#sim2real) .pv2a-loop-line {
+  border-color: var(--is-mal);
+}
+.ink :where(#sim2real) .pv2a-loop-line::before {
+  border-top-color: var(--is-mal);
+}
+.ink :where(#sim2real) .pv2a-loop-head {
+  fill: var(--is-mal);
+}
+.ink :where(#sim2real) .pv2a-loop-head path {
+  d: path("M9 4.5 Q5.1 3.2 0.5 0.3 Q2.6 2.8 2.4 4.5 Q2.6 6.2 0.5 8.7 Q5.1 5.8 9 4.5 Z");
+}
+.ink :where(#sim2real) .pv2a-loop-lab {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--is-mal-d);
+}
+@container pv2a (min-width: 1160px) {
+  .ink :where(#sim2real) .pv2a-loop-line {
+    border-width: 0 1.25px 1.25px 1.25px;
+  }
+  .ink :where(#sim2real) .pv2a-loop-lab {
+    padding: 1px 11px 2px;
+    line-height: 18px;
+    border-radius: var(--r-chip, 9px);
+    background: var(--paper-grain), var(--is-paper-2);
+    box-shadow: 0 0 0 1px rgba(35, 145, 122, 0.55);
+  }
+}
+.ink :where(#sim2real) .pv2a-cap {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  color: var(--is-ink-2);
+}
+.ink :where(#sim2real) .pv2a-film {
+  border-radius: var(--r-media, 9px);
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.42), 0 16px 28px -22px rgba(29, 27, 23, 0.7);
+}
+.ink :where(#sim2real) .pv2a-speed,
+.ink :where(#sim2real) .pv2a-bar b {
+  background: rgba(244, 238, 226, 0.92);
+  color: var(--is-ink);
+  border-color: transparent;
+  border-radius: var(--r-in, 6px);
+  box-shadow: 0 0 0 0.75px rgba(29, 27, 23, 0.3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ink :where(#sim2real) .pv2a-pp {
+  background: rgba(244, 238, 226, 0.92);
+  color: var(--is-ink);
+  border-color: transparent;
+  box-shadow: 0 0 0 0.75px rgba(29, 27, 23, 0.3);
+  border-radius: 50%;
+}
+.ink :where(#sim2real) .pv2a-bar-mark {
+  background: var(--is-ver);
+}
+.ink #sim2real .gal-toolbar {
+  margin-bottom: 18px;
+}
+.ink #sim2real .chip-btn {
+  border-radius: var(--r-chip, 9px);
+  padding: 6px 13px 6px 13px;
+  background-color: rgba(251, 248, 241, 0.8);
+  border: 1px solid var(--is-hair-2);
+  box-shadow: none;
+  font-family: var(--is-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--is-ink-2);
+  background-image: var(--brush-red) !important;
+}
+.ink #sim2real .chip-btn:hover {
+  background-color: rgba(29, 27, 23, 0.05);
+  border-color: var(--is-hair-3);
+  color: var(--is-ink);
+}
+.ink #sim2real .chip-btn.on,
+.ink #sim2real .chip-btn.on:hover {
+  background-color: var(--is-ink);
+  border-color: var(--is-ink);
+  color: #f7f2e7;
+  background-size: 0% 5px !important;
+}
+.ink #sim2real .gal-grid {
+  gap: 24px 14px;
+  align-items: start;
+}
+.ink #sim2real .clip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  align-content: start;
+  aspect-ratio: auto;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-media, 9px);
+  background: transparent;
+  box-shadow: none;
+}
+.ink #sim2real .clip::before {
+  content: "";
+  grid-row: 1;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-media, 9px);
+  background: #24221d;
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.32);
+  transition: box-shadow 0.3s ease;
+}
+.ink #sim2real .clip {
+  container-type: inline-size;
+}
+.ink #sim2real .clip > img,
+.ink #sim2real .clip > video,
+.ink #sim2real .clip > .goal-svg {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  align-self: start;
+  border-radius: var(--r-media, 9px);
+}
+.ink #sim2real .clip::after {
+  content: none;
+}
+.ink #sim2real .clip:hover,
+.ink #sim2real .clip:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.ink #sim2real .clip:hover::before,
+.ink #sim2real .clip:focus-visible::before {
+  box-shadow: 0 0 0 1px rgba(29, 27, 23, 0.55), 0 18px 34px -20px rgba(29, 27, 23, 0.6);
+}
+.ink #sim2real .clip .ct,
+.ink #sim2real .clip .cx,
+.ink #sim2real .clip .clip-goal-pill,
+.ink #sim2real .clip > .bn-pill {
+  position: static;
+  inset: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  letter-spacing: 0;
+  text-transform: none;
+  pointer-events: none;
+}
+.ink #sim2real .clip .ct {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin: 9px 1px 0;
+  text-align: left;
+  white-space: normal;
+  text-wrap: pretty;
+  font-family: var(--is-book);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--is-ink);
+}
+.ink #sim2real .clip .cx,
+.ink #sim2real .clip .clip-goal-pill,
+.ink #sim2real .clip > .bn-pill {
+  grid-row: 3;
+  margin-top: 3px;
+  font-family: var(--is-book);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--is-ink-3);
+}
+.ink #sim2real .clip .clip-goal-pill {
+  grid-column: 1;
+  justify-self: start;
+  margin-left: 1px;
+  gap: 6px;
+  color: var(--is-ink-2);
+}
+.ink #sim2real .clip .clip-goal-pill i {
+  width: 6px;
+  height: 6px;
+  background: var(--is-mal);
+  box-shadow: none;
+}
+.ink #sim2real .clip > .bn-pill {
+  grid-column: 2;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ink #sim2real .clip > .bn-pill .bn-ico {
+  width: 6px;
+  height: 6px;
+  background: var(--is-ink-3);
+  border-radius: 50%;
+}
+.ink #sim2real .clip .cx {
+  grid-column: 3;
+  justify-self: end;
+  margin-right: 1px;
+  font-variant-numeric: lining-nums;
+}
+.ink #sim2real .clip:has(.vid-cmd--card):hover .ct,
+.ink #sim2real .clip:has(.vid-cmd--card):focus-visible .ct {
+  opacity: 0;
+}
+.ink #sim2real .clip.has-hud:not(:has(.vid-cmd--card)):hover .ct {
+  opacity: 1;
+}
+.ink #sim2real .vid-cmd--card {
+  top: calc(56.25cqw + 4px);
+  bottom: -4px;
+  left: -4px;
+  right: -4px;
+  z-index: 4;
+}
+.ink #sim2real .vid-cmd--card .in {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  gap: 9px;
+  padding: 5px 10px 6px 10px;
+  border-radius: var(--r-tip, 8px);
+  background: var(--paper-grain), #f8f3e8;
+  border: 1px solid rgba(29, 27, 23, 0.28);
+  box-shadow: 0 12px 24px -16px rgba(29, 27, 23, 0.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ink #sim2real .vid-cmd--card .dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: none;
+}
+.ink #sim2real .vid-cmd--card .lab {
+  font-family: var(--is-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--is-ver);
+}
+.ink #sim2real .vid-cmd--card .txt {
+  font-family: var(--is-book);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0;
+  color: var(--is-ink);
+}
+.ink #sim2real .vid-cmd .dot[style*="191, 90, 242"] {
+  background: var(--is-rouge) !important;
+}
+.ink #sim2real .vid-cmd .dot[style*="10, 132, 255"] {
+  background: var(--is-azu) !important;
+}
+.ink #sim2real .vid-cmd .dot[style*="100, 210, 255"] {
+  background: #6f9be0 !important;
+}
+.ink #sim2real .vid-cmd .dot[style*="255, 159, 10"] {
+  background: var(--is-och) !important;
+}
+.ink #sim2real .vid-cmd .dot[style*="48, 209, 88"] {
+  background: var(--is-mal) !important;
+}
+.ink #sim2real .goal-svg .g-ring,
+.ink #sim2real .goal-svg .g-arrow {
+  stroke: #f4eee2;
+}
+.ink #sim2real .goal-svg .g-ring-halo,
+.ink #sim2real .goal-svg .g-arrow-halo {
+  stroke: rgba(23, 22, 19, 0.58);
+}
+.ink #sim2real .goal-svg .g-ring-fill {
+  fill: rgba(244, 238, 226, 0.10);
+}
+.ink #sim2real .goal-svg .g-lbl {
+  fill: #f4eee2;
+  stroke: rgba(23, 22, 19, 0.76);
+}
+.ink #sim2real .goal-svg .g-badge-bg {
+  fill: var(--is-mal-d);
+  stroke: #f4eee2;
+}
+.ink #sim2real .goal-svg .g-badge-num {
+  fill: #f7f2e7;
+}
+.ink #sim2real .bn-note--gal {
+  font-family: var(--is-book);
+  font-size: 13px;
+  color: var(--is-ink-3);
+}
+.ink #cite .bib {
+  border: 0;
+  border-radius: var(--r-card, 12px);
+  padding: 26px 30px 25px;
+  background:
+    var(--bloom),
+    var(--paper-grain),
+    var(--paper-fibre),
+    linear-gradient(
+      180deg,
+      #f5efe3,
+      #ede5d3);
+  box-shadow:
+    0 0 0 1px rgba(29, 27, 23, 0.35),
+    0 0 0 6px #2e261d,
+    0 0 0 7px rgba(196, 160, 98, 0.5),
+    0 24px 46px -26px rgba(0, 0, 0, 0.85);
+}
+.ink #cite .bib pre {
+  font-family: var(--is-mono);
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: #26231e;
+  padding-right: 100px;
+}
+.ink #cite .bib pre .is-bk {
+  color: var(--is-ver-d);
+}
+.ink #cite .bib pre .is-bkey {
+  color: var(--is-ink);
+  font-weight: 700;
+}
+.ink #cite .bib pre .is-bf {
+  color: var(--is-dai);
+}
+.ink #cite .bib pre .is-bp {
+  color: #6e675c;
+}
+.ink #cite .copy-btn {
+  top: 20px;
+  right: 20px;
+  border-radius: var(--r-btn, 12px);
+  border: 1px solid rgba(29, 27, 23, 0.46);
+  background: rgba(251, 248, 241, 0.75);
+  color: var(--is-ink);
+  font-family: var(--is-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 15px 4px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.ink #cite .copy-btn:hover {
+  background: var(--is-ink);
+  color: #f7f2e7;
+  border-color: var(--is-ink);
+}
+.ink #cite .copy-btn:focus-visible {
+  outline: 2px solid #e07a62;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink #results .rs2-mark span,
+  .ink #results .rs2-plus,
+  .ink #heros .hs2-card-title,
+  .ink #heros .hs2-numbers summary,
+  .ink #heros .hs2-glyph,
+  .ink #heros .hs2-thumb,
+  .ink #heros .hs2-thumb .is-cardfilm,
+  .ink #cite .copy-btn,
+  .ink .hs2-lbseg button {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ink :where(#sim2real) .pv2a-pic img,
+  .ink :where(#sim2real) .pv2a-pic .pv2a-cv,
+  .ink :where(#sim2real) .pv2a-scale img {
+    filter: none !important;
+  }
+}

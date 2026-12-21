@@ -1,0 +1,341 @@
+:root {
+  --dk-fg: var(--fg);
+  --dk-fg-2: var(--fg-2);
+  --dk-fg-3: var(--fg-3);
+  --dk-fg-4: var(--fg-4);
+  --dk-ink: var(--ink);
+  --dk-line: var(--line);
+  --dk-line-2: var(--line-2);
+  --dk-line-3: var(--line-3);
+  --dk-syn: var(--syn);
+  --dk-trk: var(--trk);
+  --dk-exec: var(--exec);
+  --dk-ok: var(--ok);
+  --dk-bad: var(--bad);
+  --dk-card: var(--card);
+  --dk-card-2: var(--card-2);
+}
+.sec--light,
+.lt-nav-light .nav {
+  --fg: #07080b;
+  --fg-2: #3a3d44;
+  --fg-3: #5c6068;
+  --fg-4: rgba(7, 8, 11, 0.36);
+  --ink: #f5f5f3;
+  --line: rgba(7, 8, 11, 0.09);
+  --line-2: rgba(7, 8, 11, 0.17);
+  --line-3: rgba(7, 8, 11, 0.42);
+  --syn: #0a6a77;
+  --trk: #1c5bbd;
+  --exec: #8a5606;
+  --ok: #12753a;
+  --bad: #c0271d;
+  --card: #ffffff;
+  --card-2: #fbfbfa;
+  --band: #f5f5f3;
+  --lt-quiet: rgba(7, 8, 11, 0.58);
+  --lt-wash: rgba(7, 8, 11, 0.05);
+  --lt-syn-wash: rgba(10, 106, 119, 0.08);
+  --lt-syn-hair: rgba(10, 106, 119, 0.24);
+  --lt-syn-edge: rgba(10, 106, 119, 0.42);
+  --lt-ring: #0a6a77;
+  --lt-lift: 0 30px 60px -34px rgba(7, 8, 11, 0.5);
+  color: var(--fg);
+  color-scheme: light;
+}
+.sec.sec--light {
+  background: var(--band);
+}
+main {
+  overflow-x: clip;
+}
+.lb-stage-tab {
+  max-width: min(520px, 100%);
+}
+.sec.sec--light {
+  box-shadow: 100vw 0 0 0 var(--band);
+}
+.js .sec--light [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.sec--light:not(.run-sec)::before,
+.sec--light + .sec:not(.sec--light)::before {
+  background: none;
+}
+.sec--light + .sec--light:not(.run-sec)::before {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 4%,
+      var(--line) 28%,
+      var(--lt-syn-hair) 50%,
+      var(--line) 72%,
+      transparent 96%);
+}
+.sec--light {
+  scroll-margin-top: calc(max(0px, 82px - var(--sec-pad)) - var(--nav-h) - 8px);
+}
+.sec--light :where(.glass, .fposter, .lsm-frame, .lsm-tip, .clip, .dit-demo-wrap, .session-toolbar, .taskdef-panel, .session-player, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) {
+  --fg: var(--dk-fg);
+  --fg-2: var(--dk-fg-2);
+  --fg-3: var(--dk-fg-3);
+  --fg-4: var(--dk-fg-4);
+  --ink: var(--dk-ink);
+  --line: var(--dk-line);
+  --line-2: var(--dk-line-2);
+  --line-3: var(--dk-line-3);
+  --syn: var(--dk-syn);
+  --trk: var(--dk-trk);
+  --exec: var(--dk-exec);
+  --ok: var(--dk-ok);
+  --bad: var(--dk-bad);
+  --card: var(--dk-card);
+  --card-2: var(--dk-card-2);
+  color-scheme: dark;
+}
+.sec--light :where(.clip, .dit-demo-wrap, .fposter, .session-toolbar, .taskdef-panel, .session-player, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) {
+  color: var(--fg);
+}
+.sec--light :where(.session-player, .dit-demo-wrap, #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage) {
+  box-shadow: var(--lt-lift);
+}
+.sec--light :where(.clip, .dit-demo-wrap, #kpiBand.kpi-band .kpi-card, .inv-dark):focus-visible {
+  outline-color: var(--lt-ring);
+}
+.sec--light .drawer > summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+.sec--light .sec-head .eyebrow {
+  color: var(--fg-3);
+}
+.sec--light .sec-head .eyebrow i {
+  background:
+    linear-gradient(
+      90deg,
+      var(--syn),
+      var(--lt-syn-wash));
+}
+.sec--light .sec-head .h2 {
+  color: var(--fg);
+}
+.sec--light .sec-head .h2 span {
+  color: var(--lt-quiet);
+}
+.sec--light .sec-head .subline {
+  color: var(--fg-2);
+}
+.sec--light :where(.chip-btn:not(.on), .btn-pill:not(.btn-pill--solid), .link-chip, .rsi-play-btn):not(:where(.session-toolbar, .taskdef-panel, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) *) {
+  background: var(--card);
+  border-color: var(--line-2);
+}
+.sec--light :where(.chip-btn:not(.on), .btn-pill:not(.btn-pill--solid), .link-chip, .rsi-play-btn):not(:where(.session-toolbar, .taskdef-panel, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) *):hover {
+  background: var(--card);
+  border-color: var(--line-3);
+  color: var(--fg);
+}
+.sec--light :where(.link-chip):not(:where(.session-toolbar, .taskdef-panel, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) *) code {
+  color: var(--syn);
+  background: var(--lt-syn-wash);
+}
+.sec--light :where(.btn-pill:not(.btn-pill--solid)):not(:where(.session-toolbar, .taskdef-panel, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) *) .soon {
+  background: var(--lt-wash);
+}
+.sec--light :where(.seg):not(:where(.session-toolbar, .taskdef-panel, #revisionDrawer[open], #ditStackPanel.dit-stack, #rsiStage.rsi-stage, #curveStage.curve-stage, #kpiBand.kpi-band .kpi-card, .inv-dark) *) {
+  background: var(--lt-wash);
+}
+.sec--light .drawer {
+  position: relative;
+  transition: border-color 0.2s var(--ease);
+}
+.sec--light .drawer:not(:where(#revisionDrawer[open])) {
+  background: var(--card);
+  border-color: var(--line);
+}
+.sec--light .drawer:not([open]):hover {
+  border-color: var(--line-3);
+}
+.sec--light .drawer:not(:where(#revisionDrawer[open])) > summary .drawer-plus {
+  background: var(--lt-syn-wash);
+  border-color: var(--lt-syn-edge);
+}
+.sec--light .drawer:not(:where(#revisionDrawer[open])) > .drawer-body {
+  border-top-color: var(--line);
+}
+.sec--light #revisionDrawer[open] {
+  background: #101319;
+  box-shadow: var(--lt-lift);
+}
+.sec--light .film,
+.sec--light .fposter img {
+  transition-duration: 0.2s;
+}
+.sec--light .film:hover {
+  border-color: var(--line-3);
+}
+.sec--light .film[aria-selected=true] {
+  border-color: var(--lt-syn-edge);
+  background:
+    linear-gradient(
+      155deg,
+      var(--lt-syn-wash),
+      transparent 58%) var(--card);
+  box-shadow: 0 14px 28px -18px rgba(7, 8, 11, 0.38);
+}
+.sec--light .lessons {
+  --ls-sheet: var(--band);
+  margin: 30px 0 22px;
+  padding: 22px 0 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  border-top: 1px solid var(--line);
+}
+.sec--light .lsm-map {
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.sec--light .lsm-foot {
+  padding-bottom: 0;
+}
+@media (max-width: 700px) {
+  .sec--light .lessons {
+    padding-top: 18px;
+  }
+  .sec--light .lsm-rail {
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+  }
+  .sec--light .lsm-tabs {
+    padding-left: calc(var(--gutter) - 10px);
+    padding-right: calc(var(--gutter) - 10px);
+    scroll-padding: 0 calc(var(--gutter) - 10px);
+  }
+}
+@media (forced-colors: active) {
+  .sec--light .lessons {
+    border-width: 1px 0 0;
+  }
+}
+.sec--light .session-chapters button {
+  background: var(--card);
+  border-color: var(--line-2);
+}
+.sec--light .session-chapters button:hover {
+  background: var(--card);
+  border-color: var(--line-3);
+  color: var(--fg);
+}
+.sec--light .session-chapters button.on {
+  background: linear-gradient(var(--lt-syn-wash), var(--lt-syn-wash)) var(--card);
+  border-color: var(--lt-syn-edge);
+  color: var(--fg);
+}
+.sec--light .dit-gen-note {
+  background: var(--card);
+  border-color: var(--line);
+}
+.sec--light .dit-gen-note b {
+  color: var(--fg);
+}
+.sec--light .clip {
+  transition-duration: 0.2s;
+}
+.sec--light .clip:hover,
+.sec--light .clip:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 20px 40px -18px rgba(7, 8, 11, 0.55);
+}
+.sec--light .rsi-iter-seg {
+  background: var(--lt-wash);
+}
+.sec--light .rsi-iter-btn {
+  transition-duration: 0.2s;
+}
+.sec--light .rsi-iter-btn.is-on {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.sec--light .rsi-iter-btn .dot-bad {
+  background: var(--bad);
+  box-shadow: none;
+}
+.sec--light .rsi-iter-btn .dot-ok {
+  box-shadow: none;
+}
+.sec--light .gain-sheen {
+  background: none;
+  color: var(--fg) !important;
+  animation: none;
+}
+.sec--light .pulse-dot {
+  box-shadow: none;
+  animation: none;
+}
+.sec--light #kpiBand.kpi-band .kpi-card:hover {
+  background: #171c25;
+}
+.sec--light #kpiBand.kpi-band .kpi-card.is-active {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(134, 223, 233, 0.09),
+      rgba(18, 21, 28, 0.95)) #080a10;
+  box-shadow: 0 14px 28px -18px rgba(7, 8, 11, 0.5);
+}
+.lt-nav-light .nav {
+  background: rgba(245, 245, 243, 0.97);
+  border-bottom-color: var(--line);
+}
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .lt-nav-light .nav {
+    background: color-mix(in srgb, var(--band) 97%, transparent);
+  }
+}
+.lt-nav-light .nav .brand {
+  color: var(--fg);
+}
+.lt-nav-light .nav-links a:not(.btn-pill) {
+  color: var(--fg-2);
+}
+.lt-nav-light .nav-links a:not(.btn-pill):hover,
+.lt-nav-light .nav-links a[aria-current=true] {
+  color: var(--fg);
+}
+.lt-nav-light .nav .btn-pill--solid:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+.lt-nav-light .nav .btn-pill--solid .soon {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+}
+.lt-nav-light .nav-sheet {
+  background: var(--band);
+  border-bottom-color: var(--line);
+}
+.lt-nav-light .nav-sheet a {
+  border-bottom-color: var(--line);
+}
+.nav,
+.nav .brand,
+.nav-menu {
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.lt-nav-still .nav,
+.lt-nav-still .nav * {
+  transition: none !important;
+}
+html.lt-boot {
+  scroll-behavior: auto;
+}
+#hlRows .hl-badge {
+  display: none;
+}

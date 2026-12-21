@@ -1,0 +1,168 @@
+@media (max-width: 760px) {
+  .ink .run-chapters,
+  .ink .chips.rsi-cases,
+  .ink .session-chapters,
+  .ink #highlights .chips,
+  .ink #sim2real .chips,
+  .ink .pv2a-tasks {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+    padding-top: 2px;
+    padding-bottom: 4px;
+    padding-right: 34px;
+    margin-right: 0;
+    -webkit-mask-image:
+      linear-gradient(
+        90deg,
+        #000 0,
+        #000 calc(100% - 34px),
+        rgba(0, 0, 0, 0.12) 100%);
+    mask-image:
+      linear-gradient(
+        90deg,
+        #000 0,
+        #000 calc(100% - 34px),
+        rgba(0, 0, 0, 0.12) 100%);
+  }
+  .ink .run-chapters::-webkit-scrollbar,
+  .ink .chips.rsi-cases::-webkit-scrollbar,
+  .ink .session-chapters::-webkit-scrollbar,
+  .ink #highlights .chips::-webkit-scrollbar,
+  .ink #sim2real .chips::-webkit-scrollbar,
+  .ink .pv2a-tasks::-webkit-scrollbar {
+    display: none;
+  }
+  .ink .run-chapters > *,
+  .ink .chips.rsi-cases > *,
+  .ink .session-chapters > *,
+  .ink #highlights .chips > *,
+  .ink #sim2real .chips > *,
+  .ink .pv2a-tasks > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .ink .pv2a-tasks {
+    padding-left: 2px;
+  }
+  .ink #learning .film .fkicker {
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .ink #learning .film .fstats {
+    column-gap: 8px;
+  }
+  .ink #learning .film .fstats > span {
+    white-space: nowrap;
+  }
+  .ink #learning .film .fstats b {
+    font-size: 14px;
+  }
+  .ink .mod-title,
+  .ink .mod-title .mod-name {
+    letter-spacing: 0.07em;
+  }
+  .ink .mod-title .mod-name {
+    text-wrap: balance;
+  }
+  .ink #highlights h3,
+  .ink #highlights h4,
+  .ink .rs2-title,
+  .ink #method h4,
+  .ink #sim2real .ct,
+  .ink .hs2-title,
+  .ink .h2 {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 480px) {
+  .ink #sim2real .ct {
+    font-size: 13px;
+  }
+  .ink #learning .film .fstats {
+    column-gap: 6px;
+    letter-spacing: -0.01em;
+  }
+  .ink #learning .film .fstats b {
+    font-size: 13px;
+  }
+  .ink #learning .film .fkicker {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 380px) {
+  .ink #learning .film .fkicker {
+    white-space: normal;
+  }
+}
+@media (max-width: 860px) {
+  .ink #method .rsi-ctrl {
+    gap: 6px;
+  }
+  .ink #method .rsi-iter-btn {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
+@media (max-width: 640px) {
+  #shot .transport {
+    gap: 6px;
+  }
+  #shot .clock {
+    min-width: 110px;
+  }
+  #ticks.t-many span.t-odd {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  .ink #method .im-guide {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-bottom: 8px;
+    padding-bottom: 2px;
+  }
+  .ink #method .im-guide::-webkit-scrollbar {
+    display: none;
+  }
+  .ink #method .im-guide > .im-gcard {
+    scroll-snap-align: start;
+  }
+  .ink #method .im-guide-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 2px 0 18px;
+  }
+  .ink #method .im-guide-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(29, 27, 23, 0.18);
+    transition: background 0.2s;
+  }
+  .ink #method .im-guide-dots i.on {
+    background: rgba(29, 27, 23, 0.62);
+  }
+  .ink #method .rsi-ctrl .im-fig2-btn {
+    order: 3;
+  }
+}
+.im-guide-dots {
+  display: none;
+}
