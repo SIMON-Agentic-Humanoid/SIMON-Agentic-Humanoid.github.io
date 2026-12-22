@@ -927,16 +927,62 @@
       follow(t, true);
       paint(t);
     }
+    const HEAL = new Map(FOLLOW.map((v) => [v, { t: -1, moved: 0, seek: 0, tries: 0, next: 0, last: 0 }]));
+    let healAt = 0;
+    for (const [v, h] of HEAL) {
+      v.addEventListener("loadstart", () => {
+        h.t = -1;
+        h.moved = performance.now();
+        h.seek = 0;
+      });
+      v.addEventListener("seeking", () => {
+        if (!h.seek) h.seek = performance.now();
+      });
+      v.addEventListener("seeked", () => {
+        h.seek = 0;
+      });
+    }
+    function healClock() {
+      const now2 = performance.now();
+      if (now2 - healAt > 1e3) for (const h of HEAL.values()) {
+        h.moved = now2;
+        if (h.seek) h.seek = now2;
+      }
+      healAt = now2;
+    }
+    function heal(v, t, playing) {
+      const h = HEAL.get(v), now2 = performance.now(), src = v.getAttribute("src");
+      if (!src) return false;
+      if (Math.abs(v.currentTime - h.t) > 1e-3 || !playing || !(t < (v.duration || Infinity) - 0.1)) {
+        if (playing && h.t >= 0 && h.tries && now2 - h.last > 1e4) h.tries = 0;
+        h.t = v.currentTime;
+        h.moved = now2;
+      }
+      const stuck = v.error || h.seek && now2 - h.seek > 3e3 || playing && now2 - h.moved > 4e3;
+      if (!stuck || now2 < h.next) return false;
+      h.tries++;
+      h.last = now2;
+      h.next = now2 + Math.min(6e4, 4e3 * 2 ** (h.tries - 1));
+      v.addEventListener("loadedmetadata", () => follow(v0.currentTime, true), { once: true });
+      v.removeAttribute("src");
+      v.load();
+      v.src = src;
+      v.load();
+      return true;
+    }
     function follow(t, hard) {
       if (document.documentElement.classList.contains("lb-open")) return;
       if (!shot.classList.contains("show-views")) {
         for (const video of FOLLOW) if (!video.paused) video.pause();
         return;
       }
+      const playing = !(v0.paused || v0.ended || v0.seeking || v0.readyState < 3 || drag !== null || hard);
+      healClock();
       for (const v of FOLLOW) {
+        if (heal(v, t, playing)) continue;
         if (!v.duration) continue;
         const w = clamp(t, 0, v.duration - 0.03), err = v.currentTime - w;
-        if (v0.paused || v0.ended || v0.seeking || v0.readyState < 3 || drag !== null || hard) {
+        if (!playing) {
           if (!v.paused) v.pause();
           if (Math.abs(err) > 0.012 && !v.seeking) v.currentTime = w;
         } else {
