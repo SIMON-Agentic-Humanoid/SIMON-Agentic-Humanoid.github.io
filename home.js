@@ -905,7 +905,7 @@
       b.dataset.r = r;
       $("speed").appendChild(b);
     });
-    let rate = 1, drag = null, icon = "", cur = -2, shown = -2, want = false, cmdTimer = 0;
+    let rate = 2, drag = null, icon = "", cur = -2, shown = -2, want = false, cmdTimer = 0;
     const now = () => drag !== null ? drag : v0.currentTime;
     const snap = (t) => {
       const k = +DATA.kf_dt;
@@ -914,6 +914,7 @@
     let busySince = 0, loading = false;
     function setRate(r) {
       rate = r;
+      v0.defaultPlaybackRate = r;
       v0.playbackRate = r;
       for (const b of $("speed").children) b.classList.toggle("on", +b.dataset.r === r);
     }
@@ -1273,6 +1274,7 @@
         heroFilm.src = heroSrc(DATA.media);
       } else passTime(v0, heroFilm);
       heroFilm.classList.add("is-on");
+      heroFilm.defaultPlaybackRate = heroFilm.playbackRate = rate;
       const p = heroFilm.play();
       if (p && p.catch) p.catch(() => {
         if (heroFilmRetry) return;
@@ -1312,6 +1314,7 @@
       const playing = !old.paused, v = makeHeroFilm();
       v.poster = old.poster;
       v.preload = "auto";
+      v.defaultPlaybackRate = v.playbackRate = rate;
       if (old.classList.contains("is-on")) v.classList.add("is-on");
       v.addEventListener("error", onHeroError);
       old.before(v);
@@ -1568,7 +1571,7 @@
     } else {
       setTimeout(ensureFollowLoaded, 1600);
     }
-    setRate(1);
+    setRate(2);
     paint(0);
     syncAutoPlay();
     requestAnimationFrame(frame);
