@@ -739,10 +739,30 @@
     } };
   })();
   (() => {
-    const b = $("heroFilmBtn");
+    const b = $("heroFilmBtn"), v = $("lbVid"), m = $("lbMuteBtn"), dlg = $("lightbox");
+    if (m && v) {
+      const icV = m.querySelector(".ic-vol"), icM = m.querySelector(".ic-mute");
+      const sync = () => {
+        const mu = v.muted || v.volume === 0;
+        icV.style.display = mu ? "none" : "";
+        icM.style.display = mu ? "" : "none";
+        m.setAttribute("aria-pressed", mu ? "true" : "false");
+        m.setAttribute("aria-label", mu ? "Unmute" : "Mute");
+        m.title = mu ? "Unmute" : "Mute";
+      };
+      m.addEventListener("click", (e) => {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        if (!v.muted && v.volume === 0) v.volume = 1;
+      });
+      v.addEventListener("volumechange", sync);
+      if (dlg) dlg.addEventListener("close", () => { m.hidden = true; });
+      sync();
+    }
     if (!b) return;
     b.addEventListener("click", (e) => {
       e.preventDefault();
+      if (m) m.hidden = false;
       Lightbox.openVideo(b.dataset.src, b.dataset.poster, b.dataset.cap, b);
     });
   })();
