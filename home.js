@@ -739,6 +739,14 @@
     } };
   })();
   (() => {
+    const b = $("heroFilmBtn");
+    if (!b) return;
+    b.addEventListener("click", (e) => {
+      e.preventDefault();
+      Lightbox.openVideo(b.dataset.src, b.dataset.poster, b.dataset.cap, b);
+    });
+  })();
+  (() => {
     const RUNS = Array.isArray(window.SIMON_HERO_RUNS) && window.SIMON_HERO_RUNS.length ? window.SIMON_HERO_RUNS : window.SIMON_RUN ? [window.SIMON_RUN] : [];
     if (!RUNS.length || !$("v0")) return;
     let activeIdx = 0;
